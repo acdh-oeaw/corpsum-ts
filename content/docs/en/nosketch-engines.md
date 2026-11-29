@@ -1,7 +1,7 @@
 ---
-navigationOrder: 3
 title: NoSketch engines
 description: Lists the available NoSketch instances and explains how to add and manage them.
+navigationOrder: 3
 ---
 
 # NoSketch engines

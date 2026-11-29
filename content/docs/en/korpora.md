@@ -1,7 +1,7 @@
 ---
-navigationOrder: 4
 title: Corpora
 description: Lists the corpora you have used and explains how to get started.
+navigationOrder: 4
 ---
 
 # Corpora

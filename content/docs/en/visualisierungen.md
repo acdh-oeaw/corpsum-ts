@@ -1,6 +1,6 @@
 ---
-navigationOrder: 16
 title: Visualizations
+navigationOrder: 16
 ---
 
 # Visualizations

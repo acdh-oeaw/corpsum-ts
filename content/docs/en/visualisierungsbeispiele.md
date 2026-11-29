@@ -1,7 +1,7 @@
 ---
-navigationOrder: 6
 title: Visualization examples
 description: Explore visualization options using the German words Paradeiser and Tomate in the amc_5.25q4LTS corpus with a lemmarow query.
+navigationOrder: 6
 ---
 
 # Visualization examples
