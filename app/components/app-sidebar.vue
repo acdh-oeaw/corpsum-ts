@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useSidebar } from "@/components/ui/sidebar";
 import { colorSchemes } from "@/config/colorSchemes.config";
-import { locales } from "@/config/i18n.config";
+import { isValidLocale, type Locale, locales } from "@/config/i18n.config";
 import { docsRoute } from "@/utils/docs-route";
 
 const NavItems = [
@@ -37,9 +37,12 @@ const t = useTranslations();
 
 const currentLocale = useLocale();
 
-const availableLocales = computed(() => {
-	return locales.filter((locale) => locale !== currentLocale.value);
-});
+/** Each language in its own language, e.g. "Deutsch", "English". */
+const localeNames = Object.fromEntries(
+	locales.map((locale) => {
+		return [locale, new Intl.DisplayNames([locale], { type: "language" }).of(locale) ?? locale];
+	}),
+) as Record<Locale, string>;
 
 const switchLocalePath = useSwitchLocalePath();
 const route = useRoute();
@@ -90,6 +93,15 @@ async function switchDocumentationLocale(locale: "en" | "de") {
 		.first();
 	await navigateTo(page ? switchLocalePath(locale) : localePath(docsRoute(), locale));
 	setOpenMobile(false);
+}
+
+async function switchLocale(value: unknown) {
+	if (typeof value !== "string" || !isValidLocale(value) || value === currentLocale.value) return;
+	if (inDocs.value) {
+		await switchDocumentationLocale(value);
+		return;
+	}
+	await navigateTo({ path: switchLocalePath(value), query: route.query });
 }
 </script>
 
@@ -192,22 +204,22 @@ async function switchDocumentationLocale(locale: "en" | "de") {
 								</DropdownMenuTrigger>
 								<DropdownMenuContent
 									:align="isMobile ? 'end' : 'start'"
-									class="w-48 rounded-lg"
+									class="rounded-lg"
 									:side="isMobile ? 'bottom' : 'right'"
 								>
-									<div v-for="locale of availableLocales" :key="locale">
-										<DropdownMenuItem v-if="inDocs" @select="switchDocumentationLocale(locale)">
-											<span>{{ `Switch to ${locale.toUpperCase()}` }}</span>
-										</DropdownMenuItem>
-										<NuxtLinkLocale
-											v-else
-											:href="{ path: switchLocalePath(locale), query: route.query }"
+									<DropdownMenuRadioGroup
+										:model-value="currentLocale"
+										@update:model-value="switchLocale"
+									>
+										<DropdownMenuRadioItem
+											v-for="locale of locales"
+											:key="locale"
+											:lang="locale"
+											:value="locale"
 										>
-											<DropdownMenuItem>
-												<span>{{ `Switch to ${locale.toUpperCase()}` }}</span>
-											</DropdownMenuItem>
-										</NuxtLinkLocale>
-									</div>
+											{{ localeNames[locale] }}
+										</DropdownMenuRadioItem>
+									</DropdownMenuRadioGroup>
 								</DropdownMenuContent>
 							</DropdownMenu>
 						</SidebarMenuItem>
