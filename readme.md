@@ -1,6 +1,6 @@
-# Corpsum
+# CorpSum
 
-Corpsum is a Nuxt 4 application for managing NoSketch Engine instances, queries, and
+CorpSum is a Nuxt 4 application for managing NoSketch Engine instances, queries, and
 visualizations. The frontend lives in `app/`; Nitro server routes, MongoDB models, and server-side
 helpers live in `server/`; shared/generated types live in `lib/`.
 
