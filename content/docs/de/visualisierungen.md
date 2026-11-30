@@ -15,13 +15,13 @@ Andererseits können hier neue Visualisierungen erstellt werden. Dazu muss auf !
 
 Im Feld „Name“ muss die neue Visualisierung benannt werden. Unter „Abfragen“ können bereits durchgeführte Abfragen per ![Abbildung: Visualisierungen](/assets/documentation/de/image49.png) hinzugefügt werden. Die verfügbaren Abfragen werden per Popup-Fenster eingeblendet und (per Häkchen) ausgewählt; anschließend auf „Speichern“ drücken. In weiterer Folge müssen die gewünschten Visualisierungstypen ausgewählt werden:
 
-- data-display-collocations: Chart Kollokationen
-- data-display-keyword-in-context: Keyword in Context (KWIC) Abfrage
-- data-display-media-source: Chart Medienquellen
-- data-display-media-type: Chart Medientypen
-- data-display-regional-frequencies: Chart Regionale Frequenzen
-- data-display-word-form-frequencies: Chart Wortformfrequenzen
-- data-display-metadata-temporal-frequency-distribution: Chart Zeitliche Frequenzen
+- Kollokationen
+- Keyword im Kontext (KWIC)
+- Medienquellen
+- Medientypen
+- Regionale Frequenzen
+- Wortformfrequenzen
+- Jährliche Frequenzen über Zeiträume
 
 Anschließend kann die Visualisierung per Klick auf ![Abbildung: Visualisierungen](/assets/documentation/de/image50.png) „Erstellen“ gespeichert werden.
 
