@@ -159,21 +159,26 @@ async function switchDocumentationLocale(locale: "en" | "de") {
 								</DropdownMenuTrigger>
 								<DropdownMenuContent
 									:align="isMobile ? 'end' : 'start'"
-									class="w-48 rounded-lg"
+									class="rounded-lg"
 									:side="isMobile ? 'bottom' : 'right'"
 								>
-									<DropdownMenuItem
-										v-for="colorScheme of colorSchemes"
-										:key="colorScheme.name"
-										@click="colorMode.preference = colorScheme.name"
-									>
-										<LucideIcon
-											class="text-muted-foreground"
-											:name="colorScheme.icon"
-											:stroke-width="2"
-										/>
-										<span>{{ colorScheme.name }}</span>
-									</DropdownMenuItem>
+									<DropdownMenuRadioGroup v-model="colorMode.preference">
+										<DropdownMenuRadioItem
+											v-for="colorScheme of colorSchemes"
+											:key="colorScheme.name"
+											class="gap-2"
+											:value="colorScheme.name"
+										>
+											<LucideIcon
+												aria-hidden="true"
+												class="text-muted-foreground"
+												:name="colorScheme.icon"
+												:size="16"
+												:stroke-width="2"
+											/>
+											<span>{{ t(`ColorSchemeToggle.color-schemes.${colorScheme.name}`) }}</span>
+										</DropdownMenuRadioItem>
+									</DropdownMenuRadioGroup>
 								</DropdownMenuContent>
 							</DropdownMenu>
 						</SidebarMenuItem>
