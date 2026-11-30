@@ -171,7 +171,7 @@ async function switchLocale(value: unknown) {
 								</DropdownMenuTrigger>
 								<DropdownMenuContent
 									:align="isMobile ? 'end' : 'start'"
-									class="rounded-lg"
+									:class="['rounded-lg', { 'w-(--reka-dropdown-menu-trigger-width)': isMobile }]"
 									:side="isMobile ? 'bottom' : 'right'"
 								>
 									<DropdownMenuRadioGroup v-model="colorMode.preference">
@@ -204,7 +204,7 @@ async function switchLocale(value: unknown) {
 								</DropdownMenuTrigger>
 								<DropdownMenuContent
 									:align="isMobile ? 'end' : 'start'"
-									class="rounded-lg"
+									:class="['rounded-lg', { 'w-(--reka-dropdown-menu-trigger-width)': isMobile }]"
 									:side="isMobile ? 'bottom' : 'right'"
 								>
 									<DropdownMenuRadioGroup
