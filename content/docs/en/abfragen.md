@@ -14,7 +14,9 @@ This page lists your previous queries. The controls ![Queries](/assets/documenta
 
 You can also create new queries here.
 
-To start a new query, click ![Queries](/assets/documentation/de/image17.png).
+To start a new query, click 
+
+![Queries](/assets/documentation/en/image17-en.png).
 
 Give your query a descriptive title in the **Name** field. If you leave it blank, CorpSum assigns a name based on the date.
 
@@ -41,17 +43,17 @@ Enter the term or phrase you want to search for in the **Input** field.
 
 Use **Facetting values (JSON)** to narrow a query with filters based on the corpus's annotated metadata. For example, in the amc you can filter by region (doc.region), time period (doc.year, doc.yymm), or publication source (doc.src). See the [AMC corpus attributes documentation](https://amc.acdh.oeaw.ac.at/dokumentation/korpusinhalt-attribute/) for details.
 
-![Queries](/assets/documentation/de/image18.png)
 
-Click **Edit** to change the facetting values.
 
-![Queries](/assets/documentation/de/image19.png)
+![Queries](/assets/documentation/en/image18-en.png)Click **Edit** to change the facetting values.
 
-To select the region **agesamt**, choose the **doc.region** filter. Its available options appear in the right column. Click **agesamt** to add it beneath the filter in the left column. Click **Remove** to remove the option.
 
-![Queries](/assets/documentation/de/image18.png)
 
-To reuse facetting values from an earlier query, click **Copy from** and select that query.
+![Queries](/assets/documentation/en/image19-en.png)To select the region **agesamt**, choose the **doc.region** filter. Its available options appear in the right column. Click **agesamt** to add it beneath the filter in the left column. Click **Remove** to remove the option.
+
+
+
+![Queries](/assets/documentation/en/image18-en.png)To reuse facetting values from an earlier query, click **Copy from** and select that query.
 
 ## Run and save the query
 
@@ -59,4 +61,6 @@ Once you have entered the required information, click **Run query** ![Queries](/
 
 ## Visualize the results
 
-After you click **Run query**, CorpSum opens several charts that visualize the results in different ways. To save a visualization, click ![Queries](/assets/documentation/de/image22.png) and give it a name. Saved visualizations are also available under **Visualizations**.
+After you click **Run query**, CorpSum opens several charts that visualize the results in different ways. To save a visualization, click 
+
+![Queries](/assets/documentation/en/image22-en.png) and give it a name. Saved visualizations are also available under **Visualizations**.

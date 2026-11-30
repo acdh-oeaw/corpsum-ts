@@ -11,7 +11,9 @@ This page lists your saved visualizations. The controls ![Visualizations](/asset
 
 ## Create a visualization
 
-To create a visualization, click ![Visualizations](/assets/documentation/de/image48.png).
+To create a visualization, click 
+
+![Visualizations](/assets/documentation/en/image48-en.png).
 
 Enter a name in the **Name** field. Under **Queries**, click ![Visualizations](/assets/documentation/de/image49.png) to add queries you have already run. In the pop-up, select the queries using the checkboxes and click **Save**. Then select the visualization types you want:
 
@@ -23,7 +25,9 @@ Enter a name in the **Name** field. Under **Queries**, click ![Visualizations](/
 - data-display-word-form-frequencies: word form frequencies chart
 - data-display-metadata-temporal-frequency-distribution: frequencies over time chart
 
-Click **Create** ![Visualizations](/assets/documentation/de/image50.png) to save the visualization.
+Click **Create** 
+
+![Visualizations](/assets/documentation/en/image50-en.png) to save the visualization.
 
 ## Publish a visualization
 
