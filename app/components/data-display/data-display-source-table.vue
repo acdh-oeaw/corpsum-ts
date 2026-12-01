@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import FetchErrorAlert from "@/components/fetch-error-alert.vue";
+import { getQueryDisplayName } from "@/utils/query-display-name";
 type LegalAny = unknown;
 
 const props = defineProps<{
@@ -50,7 +51,7 @@ const columnsByQuery = computed(() => {
 		<Tabs v-model="tab">
 			<TabsList class="flex flex-wrap">
 				<TabsTrigger v-for="query in props.queries" :key="query.id" :value="String(query.id)">
-					<span :style="`color: ${query.color}`">{{ query.type }}: {{ query.userInput }}</span>
+					<span :style="`color: ${query.color}`">{{ getQueryDisplayName(query) }}</span>
 				</TabsTrigger>
 			</TabsList>
 

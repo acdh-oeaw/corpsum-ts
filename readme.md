@@ -120,8 +120,9 @@ session secret, and moderator emails from `local.env.example`. Register
 `/__nuxt_studio/auth/github` on the deployed origin as the OAuth callback.
 Open `/_studio`, sign in as an approved editor, and use Studio’s preview
 before publishing. Sign in to CorpSum as well to view its protected pages.
-Publishing targets `acdh-oeaw/corpsum-ts` on `dev` and requires GitHub write
-access. Published edits appear after deployment.
+Publishing requires GitHub write access to `acdh-oeaw/corpsum-ts`. Studio defaults to `dev`.
+Production builds set `STUDIO_REPOSITORY_BRANCH=main` in GitHub Actions. Published edits appear
+after deployment.
 
 The docs reader adapts
 [shadcn-docs-nuxt at b40f17d](https://github.com/ZTL-UwU/shadcn-docs-nuxt/tree/b40f17d7c616bb7846a5e2103272c09cb2eb9db5).

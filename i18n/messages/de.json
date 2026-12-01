@@ -644,6 +644,12 @@
 		"failed": "Veröffentlichen fehlgeschlagen.",
 		"missingResults": "Die Veröffentlichung ist noch nicht möglich. Es fehlen {count} zwischengespeicherte Ergebnisse. Öffnen oder aktualisieren Sie zuerst die ausgewählten Visualisierungspanels."
 	},
+	"PublicPanelsPage": {
+		"browse": "Veröffentlichte Panels ansehen",
+		"description": "Entdecken Sie Visualisierungen, die in CorpSum veröffentlicht wurden.",
+		"loading": "Veröffentlichte Panels werden geladen …",
+		"empty": "Es gibt noch keine öffentlichen Panels."
+	},
 	"PublishedPanelsPage": {
 		"title": "Veröffentlichte Panels",
 		"tableTitle": "Titel",

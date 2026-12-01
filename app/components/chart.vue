@@ -80,8 +80,8 @@ const props = withDefaults(
 const percent = computed(() => props.chartType === "percent");
 const chartConfig = computed(() =>
 	Object.fromEntries(
-		props.series.map((entry) => [
-			String(entry.label ?? entry.name).replaceAll(/[ :]+/g, ""),
+		props.series.map((entry, index) => [
+			`series-${index}`,
 			{ ...entry, label: entry.label ?? entry.name },
 		]),
 	),

@@ -196,7 +196,7 @@ export default defineNuxtConfig({
 			provider: "github",
 			owner: "acdh-oeaw",
 			repo: "corpsum-ts",
-			branch: "dev",
+			branch: process.env.STUDIO_REPOSITORY_BRANCH || "dev",
 			private: false,
 		},
 	},

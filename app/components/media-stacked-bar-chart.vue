@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { getQuerySeriesName } from "@/utils/query-display-name";
+
 type Mode = "absolute" | "relative";
 const props = defineProps<{
 	queries: Array<CorpusQuery>;
@@ -21,9 +23,7 @@ const series = computed(() => {
 	return props.queries.map((query: CorpusQuery, i) => {
 		return {
 			color: query.color,
-			name: `${query.type}: ${query.userInput} (${query.corpus}${
-				query.subCorpus ? ` / ${query.subCorpus})` : ")"
-			}`,
+			name: getQuerySeriesName(query),
 			data: categories.value
 				.map((category) => props.sourceDistributions[i]?.find(({ media }) => category === media))
 				.map((entry) => (entry ? entry[props.mode] : 0))
@@ -50,7 +50,7 @@ watch(
 		:value-range="valueRange"
 		orientation="horizontal"
 		:series="series"
-		:title="`${series.length} ${t('queries')}`"
+		:title="series.map(({ name }) => name).join(', ')"
 		:y-axis="t('sources')"
 	></Chart>
 </template>

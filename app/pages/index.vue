@@ -86,6 +86,9 @@ usePageMetadata({ title: t("IndexPage.meta.title") });
 				<p>{{ t("IndexPage.navigation") }}</p>
 			</div>
 		</AppDescription>
+		<NuxtLinkLocale :to="{ name: 'v' }" class="w-fit text-sm underline underline-offset-4">
+			{{ t("PublicPanelsPage.browse") }}
+		</NuxtLinkLocale>
 		<section v-if="auth.isLoggedIn()" aria-labelledby="pinned-corpora-title">
 			<h2 id="pinned-corpora-title" class="text-lg font-semibold">
 				<NuxtLinkLocale

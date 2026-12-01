@@ -10,6 +10,7 @@ import {
 	normalizeWordFormFrequencyVisualizationSettings,
 } from "@/lib/visualization-types";
 import { getQueryWithFacetting } from "@/utils/corpus-query";
+import { getQueryDisplayName, getQuerySeriesName } from "@/utils/query-display-name";
 import type { components } from "~/lib/noske-types";
 
 type FreqMlResponse = components["schemas"]["11_freqml"];
@@ -162,9 +163,7 @@ const wordFormFrequencyErrors = computed(() =>
 const seriesByQuery = computed(() =>
 	queries.value.map((query, index) => ({
 		color: query.color,
-		name: `${query.type}: ${query.userInput} (${query.corpus}${
-			query.subCorpus ? ` / ${query.subCorpus}` : ""
-		})`,
+		name: getQuerySeriesName(query),
 		data:
 			wordFormFrequencies.value[index]?.map(
 				({ relative, absolute, word }) =>
@@ -298,7 +297,7 @@ const seriesByQuery = computed(() =>
 					class="h-96"
 					orientation="horizontal"
 					:series="seriesByQuery.slice(index, index + 1)"
-					:title="query.userInput"
+					:title="getQueryDisplayName(query, query.userInput)"
 					:y-axis="t('wordFormFrequencies')"
 				/>
 				<Separator v-if="index < queries.length - 1" />

@@ -92,6 +92,7 @@ interface FacettingRegexSearch {
 type FacettingValues = Record<string, Array<string> | FacettingRegexSearch>;
 interface CorpusQuery {
 	id: number;
+	name?: string;
 	noske?: string;
 	type: CorpusQueryType;
 	userInput: string;

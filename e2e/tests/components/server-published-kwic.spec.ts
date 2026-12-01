@@ -213,6 +213,7 @@ test.describe("published KWIC server boundary", () => {
 		});
 		expect(snapshot.queries[0]).toMatchObject({
 			sourceQueryId: ids.query,
+			name: "Alpha query",
 			KWICAttrsStructs: selectedOptions,
 		});
 	});

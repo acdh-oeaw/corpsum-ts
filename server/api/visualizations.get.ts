@@ -13,6 +13,7 @@ import { requireAuth } from "~/server/utils/auth";
 export interface VisualizationListItem {
 	_id: string;
 	name: string;
+	queryNames: Array<string>;
 	queryOwners: Array<string>;
 	queries: Array<string>;
 	visualizations: Array<VisualizationType>;
@@ -24,13 +25,14 @@ export interface VisualizationListItem {
 
 function toResponse(
 	record: VisualizationDocument,
-	ownersByQueryId: ReadonlyMap<string, Array<string>>,
+	queriesById: ReadonlyMap<string, { name: string; owners: Array<string> }>,
 ): VisualizationListItem {
 	const queries = record.queries.map((queryId) => queryId.toString());
 	return {
 		_id: record._id.toString(),
 		name: record.name satisfies string,
-		queryOwners: [...new Set(queries.flatMap((queryId) => ownersByQueryId.get(queryId) ?? []))],
+		queryNames: queries.flatMap((queryId) => queriesById.get(queryId)?.name || []),
+		queryOwners: [...new Set(queries.flatMap((queryId) => queriesById.get(queryId)?.owners ?? []))],
 		queries,
 		visualizations: record.visualizations.map((value) => normalizeVisualizationType(value)),
 		settings: [...record.settings],
@@ -46,13 +48,19 @@ async function toListResponse(records: Array<VisualizationDocument>) {
 		return records.map((record) => toResponse(record, new Map()));
 	}
 
-	const queries = await QueryModel.find({ _id: { $in: queryIds } }, { owner: 1 }).populate<{
+	const queries = await QueryModel.find(
+		{ _id: { $in: queryIds } },
+		{ owner: 1, name: 1 },
+	).populate<{
 		owner: Array<{ username: string }>;
 	}>("owner", "username");
-	const ownersByQueryId = new Map(
-		queries.map((query) => [query._id.toString(), query.owner.map((owner) => owner.username)]),
+	const queriesById = new Map(
+		queries.map((query) => [
+			query._id.toString(),
+			{ name: query.name, owners: query.owner.map((owner) => owner.username) },
+		]),
 	);
-	return records.map((record) => toResponse(record, ownersByQueryId));
+	return records.map((record) => toResponse(record, queriesById));
 }
 
 export default defineEventHandler(

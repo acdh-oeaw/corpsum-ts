@@ -35,7 +35,12 @@ const publicSnapshot = computed(() => {
 </script>
 
 <template>
-	<MainContent class="w-full min-w-0 py-8">
+	<MainContent class="w-full min-w-0 px-4 py-8 sm:px-8 sm:py-12">
+		<div class="mb-6">
+			<NuxtLinkLocale :to="{ name: 'v' }" class="w-fit text-sm underline underline-offset-4">
+				{{ t("PublicPanelsPage.browse") }}
+			</NuxtLinkLocale>
+		</div>
 		<div v-if="isTombstone" class="mx-auto grid max-w-3xl gap-3">
 			<PageTitle>{{ snapshot?.title ?? t("PublishedVisualizationPage.unavailable") }}</PageTitle>
 			<p class="text-muted-foreground">
@@ -68,6 +73,7 @@ const publicSnapshot = computed(() => {
 					<table class="w-full text-sm">
 						<thead>
 							<tr class="border-b bg-muted/40 text-left">
+								<th class="px-3 py-2">{{ t("QueriesPage.table.name") }}</th>
 								<th class="px-3 py-2">{{ t("QueryCard.corpus") }}</th>
 								<th class="px-3 py-2">{{ t("QueryCard.subCorpus") }}</th>
 								<th class="px-3 py-2">{{ t("QueryCard.type") }}</th>
@@ -80,6 +86,7 @@ const publicSnapshot = computed(() => {
 								:key="query.sourceQueryId"
 								class="border-b"
 							>
+								<td class="px-3 py-2">{{ query.name?.trim() || "—" }}</td>
 								<td class="px-3 py-2">{{ query.corpus }}</td>
 								<td class="px-3 py-2">{{ query.subCorpus }}</td>
 								<td class="px-3 py-2">{{ query.type }}</td>
