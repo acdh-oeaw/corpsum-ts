@@ -41,6 +41,7 @@ export const publishedSchemaVersion = 2;
 export interface PublishedQuerySnapshot {
 	id: number;
 	sourceQueryId: string;
+	name?: string;
 	noske: string;
 	type: QueryDocument["type"];
 	userInput: string;
@@ -279,6 +280,7 @@ function createQuerySnapshot(
 	return {
 		id: index,
 		sourceQueryId: query._id.toString(),
+		name: query.name,
 		noske: query.noske.toString(),
 		type: query.type,
 		userInput: query.userInput,

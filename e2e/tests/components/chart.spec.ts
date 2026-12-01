@@ -158,6 +158,13 @@ test.describe("chart", () => {
 			.toStrictEqual(["1", "1"]);
 	});
 
+	test("keeps a legend item for each series with the same query name", async ({ mount }) => {
+		const component = await mount(Chart, {
+			props: { series: series.map((entry) => ({ ...entry, label: "Shared query name" })) },
+		});
+		await expect(component.getByRole("button", { name: "Shared query name" })).toHaveCount(2);
+	});
+
 	test("does not render chart controls when no series are provided", async ({ mount }) => {
 		const component = await mount(Chart, {
 			props: {

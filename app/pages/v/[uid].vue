@@ -73,6 +73,7 @@ const publicSnapshot = computed(() => {
 					<table class="w-full text-sm">
 						<thead>
 							<tr class="border-b bg-muted/40 text-left">
+								<th class="px-3 py-2">{{ t("QueriesPage.table.name") }}</th>
 								<th class="px-3 py-2">{{ t("QueryCard.corpus") }}</th>
 								<th class="px-3 py-2">{{ t("QueryCard.subCorpus") }}</th>
 								<th class="px-3 py-2">{{ t("QueryCard.type") }}</th>
@@ -85,6 +86,7 @@ const publicSnapshot = computed(() => {
 								:key="query.sourceQueryId"
 								class="border-b"
 							>
+								<td class="px-3 py-2">{{ query.name?.trim() || "—" }}</td>
 								<td class="px-3 py-2">{{ query.corpus }}</td>
 								<td class="px-3 py-2">{{ query.subCorpus }}</td>
 								<td class="px-3 py-2">{{ query.type }}</td>

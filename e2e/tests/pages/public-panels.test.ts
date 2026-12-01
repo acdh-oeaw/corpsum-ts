@@ -9,12 +9,30 @@ test.describe("public panel overview", () => {
 			title: "Word forms in the press",
 			description: "A frequency analysis of newspaper articles.",
 			publisherUsername: "researcher",
+			queryNames: ["News articles about transport"],
 			publishedAt: "2026-03-05T00:00:00.000Z",
 			visualizations: ["data-display-word-form-frequencies"],
 		};
 		await page.route("**/api/public-panels", (route) => route.fulfill({ json: [panel] }));
 		await page.route(`**/api/published-visualization/${panel.uid}`, (route) =>
-			route.fulfill({ json: { ...panel, queries: [], panels: [], isPublic: true } }),
+			route.fulfill({
+				json: {
+					...panel,
+					queries: [
+						{
+							sourceQueryId: "query-1",
+							name: "News articles about transport",
+							corpus: "demo",
+							subCorpus: "",
+							type: "wordrow",
+							userInput: "transport",
+						},
+					],
+					visualizations: [],
+					panels: [],
+					isPublic: true,
+				},
+			}),
 		);
 		await page.goto("/en/login");
 		await page.getByRole("link", { name: "Browse published panels" }).click();
@@ -23,10 +41,12 @@ test.describe("public panel overview", () => {
 		await expect(page.getByRole("heading", { name: "Published panels" })).toBeVisible();
 		const tile = page.getByRole("link", { name: /Word forms in the press/u });
 		await expect(tile).toContainText(panel.description);
+		await expect(tile).toContainText("News articles about transport");
 		await expect(tile).toContainText("Word form frequencies");
 		await tile.click();
 
 		await expect(page).toHaveURL(`/en/v/${panel.uid}`);
 		await expect(page.getByRole("heading", { name: panel.title })).toBeVisible();
+		await expect(page.getByRole("cell", { name: "News articles about transport" })).toBeVisible();
 	});
 });

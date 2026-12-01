@@ -4,6 +4,7 @@ import { computed } from "vue";
 import type { TooltipData } from "@/components/map.vue";
 import { mapAustria } from "@/utils/map-austria";
 import { hexToRgb, linearInterpolate, logInterpolate, MAP_USED_REGIONS } from "@/utils/map-colors";
+import { getQueryDisplayName } from "@/utils/query-display-name";
 
 const regionNames = Object.fromEntries(
 	mapAustria.features.map((f) => [String(f.properties["hc-key"]), String(f.properties["name"])]),
@@ -65,8 +66,13 @@ const regionData = computed(() => {
 		const value = valueMap.value.get(region) ?? 0;
 		result[region] = {
 			x: regionNames[region] ?? region,
-			payload: [[props.query.userInput, value]],
-			config: { "0": { label: props.query.userInput, color: props.query.color } },
+			payload: [[getQueryDisplayName(props.query, props.query.userInput), value]],
+			config: {
+				"0": {
+					label: getQueryDisplayName(props.query, props.query.userInput),
+					color: props.query.color,
+				},
+			},
 		};
 	}
 	return result;
@@ -105,7 +111,7 @@ function formatLegendNum(n: number): string {
 
 <template>
 	<div class="space-y-2">
-		<h3 class="text-sm font-medium">{{ query.userInput }}</h3>
+		<h3 class="text-sm font-medium">{{ getQueryDisplayName(query, query.userInput) }}</h3>
 		<Map :colors="colors" :region-data="regionData" :used-regions="usedRegions" />
 		<div class="space-y-1 px-1 w-64 mx-auto">
 			<div class="h-3 w-full rounded" :style="{ background: legendGradient }" />

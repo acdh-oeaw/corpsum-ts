@@ -84,7 +84,7 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 							<CardContent class="flex-1 pt-4">
 								<dl class="grid grid-cols-1 gap-2">
 									<CardProperty :label="t('VisualizationsPage.card.queryCount')">
-										{{ visualization.queries.length }}
+										{{ visualization.queryNames.join(", ") || "—" }}
 									</CardProperty>
 									<CardProperty :label="t('VisualizationsPage.card.visualizationCount')">
 										{{ visualization.visualizations.length }}
@@ -186,7 +186,7 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 					<TableBody>
 						<TableRow v-for="visualization in remainingVisualizations" :key="visualization._id">
 							<TableCell class="font-medium">{{ visualization.name }}</TableCell>
-							<TableCell>{{ visualization.queries.length }}</TableCell>
+							<TableCell>{{ visualization.queryNames.join(", ") || "—" }}</TableCell>
 							<TableCell>{{ visualization.visualizations.length }}</TableCell>
 							<TableCell class="text-right">
 								<TooltipProvider :delay-duration="150">

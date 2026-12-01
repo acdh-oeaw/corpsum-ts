@@ -2,6 +2,8 @@
 import type { QueryKey } from "@tanstack/vue-query";
 import { CircleAlert, Loader2, RefreshCw } from "lucide-vue-next";
 
+import { getQueryDisplayName } from "@/utils/query-display-name";
+
 const props = withDefaults(
 	defineProps<{
 		query: CorpusQuery;
@@ -53,7 +55,7 @@ function formatCacheDate(value: string) {
 			:style="{ color: query.color }"
 		/>
 		<CircleAlert v-else-if="error" class="size-4 text-destructive" aria-hidden="true" />
-		<span :style="{ color: query.color }">{{ query.type }}: {{ query.userInput }}</span>
+		<span :style="{ color: query.color }">{{ getQueryDisplayName(query) }}</span>
 		<CorpusChip class="ml-1" :query="query" />
 		<span v-if="error" class="text-xs text-destructive" role="status">{{ error }}</span>
 		<span v-if="cacheLabel" class="text-xs text-muted-foreground">{{ cacheLabel }}</span>

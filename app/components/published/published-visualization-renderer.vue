@@ -24,6 +24,7 @@ import type { components } from "~/lib/noske-types";
 interface PublishedQuerySnapshot {
 	id: number;
 	sourceQueryId: string;
+	name?: string;
 	noske: string;
 	type: CorpusQueryType;
 	userInput: string;

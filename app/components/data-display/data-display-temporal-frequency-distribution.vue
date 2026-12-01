@@ -25,6 +25,7 @@ import {
 	temporalIntervalOptions,
 } from "@/lib/visualization-types";
 import { getQueryWithFacetting } from "@/utils/corpus-query";
+import { getQuerySeriesName } from "@/utils/query-display-name";
 import type { components } from "~/lib/noske-types";
 
 import {
@@ -407,12 +408,6 @@ function parseRawTemporalValue(item: FreqMlItem) {
 	return item.Word?.map(({ n }) => n ?? "").join("") ?? "";
 }
 
-function createSeriesName(query: CorpusQuery) {
-	return `${query.type}: ${query.userInput} (${query.corpus}${
-		query.subCorpus ? ` / ${query.subCorpus})` : ")"
-	}`;
-}
-
 function getFrequencyValue(frequency: TemporalFrequency, selectedMode: FrequencyMode) {
 	return selectedMode === "relative" ? frequency.relative : frequency.absolute;
 }
@@ -423,7 +418,7 @@ function createSampleAdjustedTemporalSeries(
 	selectedMode: FrequencyMode,
 ): TemporalFrequencySeries {
 	return {
-		name: createSeriesName(query),
+		name: getQuerySeriesName(query),
 		data: applySampleRatio(
 			createTemporalFrequencyPoints(frequencies, selectedMode),
 			query.SampleRatio,
@@ -466,7 +461,7 @@ const intervalseries = computed(() =>
 		if (!frequencies || !frequencyData.value[index] || !parser || parser.error) return [];
 		return [
 			{
-				name: createSeriesName(query),
+				name: getQuerySeriesName(query),
 				color: query.color,
 				data: groupTemporalFrequencies(frequencies, interval.value, reverse.value, mode.value)
 					.toSorted((a, b) => a.startTimestamp - b.startTimestamp)
@@ -872,7 +867,7 @@ function toggleSourceTable() {
 					domain-type="temporal"
 					:domain-value-formatter="formatTemporalDomainValue"
 					:series="series"
-					:title="`${series.length} ${t('queries')}`"
+					:title="series.map(({ name }) => name).join(', ')"
 					:y-axis="t('sources')"
 				></Chart>
 
@@ -969,7 +964,7 @@ function toggleSourceTable() {
 					:sort-categories="false"
 					class="h-96"
 					:series="intervalseries"
-					:title="`${intervalseries.length} ${t('queries')}`"
+					:title="intervalseries.map(({ name }) => name).join(', ')"
 					:y-axis="t('sources')"
 				></Chart>
 			</template>

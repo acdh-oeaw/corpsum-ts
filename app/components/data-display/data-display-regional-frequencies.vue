@@ -19,6 +19,7 @@ import {
 } from "@/lib/visualization-types";
 import { getQueryWithFacetting } from "@/utils/corpus-query";
 import { mapAustria } from "@/utils/map-austria";
+import { getQuerySeriesName } from "@/utils/query-display-name";
 import type { components } from "~/lib/noske-types";
 
 type FreqMlResponse = components["schemas"]["11_freqml"];
@@ -191,9 +192,7 @@ const regionalBarSeries = computed(() =>
 		const data = regionalFrequencies.value[index]?.data ?? [];
 		return {
 			color: query.color,
-			name: `${query.type}: ${query.userInput} (${query.corpus}${
-				query.subCorpus ? ` / ${query.subCorpus})` : ")"
-			}`,
+			name: getQuerySeriesName(query),
 			data: data.map((item) => {
 				const value = item ? (mode.value === "relative" ? item.relative : item.absolute) : 0;
 				return [regionNames[item.region] ?? item.region, value] as [string, number];
@@ -423,7 +422,7 @@ const regionalBarSeries = computed(() =>
 				:percent="true"
 				class="h-96"
 				:series="regionalBarSeries"
-				:title="`${regionalBarSeries.length} ${t('queries')}`"
+				:title="regionalBarSeries.map(({ name }) => name).join(', ')"
 				:y-axis="t('freq')"
 			/>
 		</CardContent>

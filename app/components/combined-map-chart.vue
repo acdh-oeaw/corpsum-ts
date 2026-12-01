@@ -6,6 +6,7 @@ import { computed } from "vue";
 import type { PieSliceData, TooltipData } from "@/components/map.vue";
 import { mapAustria } from "@/utils/map-austria";
 import { hexToRgb, MAP_USED_REGIONS } from "@/utils/map-colors";
+import { getQueryDisplayName } from "@/utils/query-display-name";
 
 const props = defineProps<{
 	queries: Array<CorpusQuery>;
@@ -101,7 +102,11 @@ const regionData = computed(() => {
 	for (const [key, entry] of currentRegionData.value) {
 		const name = regionNames[key] ?? key;
 		const sorted = props.queries
-			.map((q, i) => ({ label: q.userInput, color: q.color, value: entry.values[i] ?? 0 }))
+			.map((q, i) => ({
+				label: getQueryDisplayName(q, q.userInput),
+				color: q.color,
+				value: entry.values[i] ?? 0,
+			}))
 			.sort((a, b) => b.value - a.value);
 
 		result[key] = {
@@ -139,8 +144,8 @@ const pieSlices = computed(() => {
 
 			const tooltipData: TooltipData = {
 				x: centroid.name,
-				payload: [[query.userInput, value]],
-				config: { "0": { label: query.userInput, color: query.color } },
+				payload: [[getQueryDisplayName(query, query.userInput), value]],
+				config: { "0": { label: getQueryDisplayName(query, query.userInput), color: query.color } },
 			};
 
 			const angle = (value / total) * 2 * Math.PI;
@@ -176,7 +181,7 @@ const pieSlices = computed(() => {
 					class="inline-block h-3 w-3 shrink-0 rounded-sm"
 					:style="{ backgroundColor: query.color }"
 				/>
-				{{ query.userInput }}
+				{{ getQueryDisplayName(query, query.userInput) }}
 			</div>
 		</div>
 

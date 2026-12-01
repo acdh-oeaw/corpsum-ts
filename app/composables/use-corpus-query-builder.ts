@@ -7,7 +7,7 @@ import { buildFinalQuery, normalizeFacettingValues } from "@/utils/corpus-query"
 
 export function useCorpusQueryBuilder() {
 	function buildCorpusQuery(
-		item: QueryExecutionFields,
+		item: QueryExecutionFields & { name?: string },
 		index: number,
 		color?: string,
 	): CorpusQuery {
@@ -19,6 +19,7 @@ export function useCorpusQueryBuilder() {
 
 		return reactive({
 			id: index,
+			name: item.name,
 			noske: item.noske,
 			type: item.type,
 			userInput: item.userInput,

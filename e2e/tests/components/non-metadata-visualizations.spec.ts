@@ -220,7 +220,13 @@ test.describe("non-metadata visualization contracts", () => {
 		page,
 	}) => {
 		const requests = await routeWordResponses(page, ["noske-b"]);
-		const component = await mount(WordFormFrequencies, { props: { queries } });
+		const component = await mount(WordFormFrequencies, {
+			props: {
+				queries: queries.map((query, index) =>
+					index === 0 ? { ...query, name: "Alpha sample" } : query,
+				),
+			},
+		});
 
 		await expect.poll(() => requests.length).toBe(2);
 		for (const [index, expected] of [
@@ -249,12 +255,14 @@ test.describe("non-metadata visualization contracts", () => {
 			"Word-form frequency data for this query could not be loaded.",
 		);
 		await expect(component.getByRole("alert")).not.toContainText("private upstream");
-		await expect(component.getByTestId("chart").and(component.getByTitle("alpha"))).toHaveAttribute(
+		await expect(
+			component.getByTestId("chart").and(component.getByTitle("Alpha sample")),
+		).toHaveAttribute(
 			"data-series",
 			JSON.stringify([
 				{
 					color: "#dc2626",
-					name: "wordrow: alpha (corpus-a / sub-a)",
+					name: "Alpha sample",
 					data: [["Alpha", 1.5]],
 				},
 			]),
@@ -365,7 +373,7 @@ test.describe("non-metadata visualization contracts", () => {
 		expect(box?.width).toBeLessThanOrEqual(320);
 	});
 
-	test("reconstructs word-form snapshots and settings through the published component", async ({
+	test("uses captured query names and supports unnamed queries in published embeds", async ({
 		mount,
 	}) => {
 		const component = await mount(PublishedVisualizationRenderer, {
@@ -375,6 +383,7 @@ test.describe("non-metadata visualization contracts", () => {
 					queries: queries.map((query, index) => ({
 						...query,
 						sourceQueryId: `query-${index}`,
+						name: index === 0 ? "Published alpha sample" : undefined,
 					})),
 					visualizations: ["data-display-word-form-frequencies"],
 					panels: queries.map((_, index) => ({
@@ -389,16 +398,16 @@ test.describe("non-metadata visualization contracts", () => {
 
 		await expect(component.getByRole("button", { name: "Absolute" })).toHaveCount(0);
 		await expect(component.getByText("Word-form frequencies", { exact: true })).toHaveCount(0);
-		await expect(component.getByTestId("chart")).toHaveAttribute(
+		const charts = component.getByTestId("chart");
+		await expect(charts).toHaveCount(2);
+		await expect(charts.first()).toHaveAttribute("title", "Published alpha sample");
+		await expect(charts.first()).toHaveAttribute(
 			"data-series",
-			JSON.stringify([
-				{
-					color: "#dc2626",
-					name: "wordrow: alpha (corpus-a / sub-a)",
-					data: [["Alpha", 10]],
-				},
-				{ color: "#2563eb", name: "lemmarow: beta (corpus-b)", data: [] },
-			]),
+			JSON.stringify([{ color: "#dc2626", name: "Published alpha sample", data: [["Alpha", 10]] }]),
+		);
+		await expect(charts.last()).toHaveAttribute(
+			"data-series",
+			JSON.stringify([{ color: "#2563eb", name: "lemmarow: beta (corpus-b)", data: [] }]),
 		);
 	});
 

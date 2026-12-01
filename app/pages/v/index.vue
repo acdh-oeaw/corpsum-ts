@@ -77,6 +77,12 @@ const dateFormat = computed(
 							/>
 						</div>
 						<p
+							v-if="panel.queryNames?.length"
+							class="text-sm wrap-break-word text-muted-foreground"
+						>
+							{{ panel.queryNames.join(", ") }}
+						</p>
+						<p
 							v-if="panel.description"
 							class="line-clamp-3 text-sm wrap-break-word text-muted-foreground"
 						>

@@ -29,10 +29,11 @@ const yearRange = computed(() => {
 const title = computed(() => props.x ?? yearRange.value);
 
 const rows = computed(() =>
-	Object.entries(props.config).map(([, entry], i) => {
+	Object.entries(props.config).map(([key, entry], i) => {
 		const point = props.payload[i];
 		const value = Array.isArray(point) ? point[1] : undefined;
 		return {
+			key,
 			label: (entry.label as string) ?? "",
 			color: entry.color ?? "currentColor",
 			value,
@@ -57,8 +58,8 @@ function asPercent(val: number) {
 		<div v-if="title" class="font-medium">{{ title }}</div>
 		<div class="grid gap-1.5">
 			<div
-				v-for="{ label, color, value } in rows"
-				:key="label"
+				v-for="{ key, label, color, value } in rows"
+				:key="key"
 				class="flex w-full items-center gap-2"
 			>
 				<span class="size-2 shrink-0 rounded-full" :style="{ background: color }" />

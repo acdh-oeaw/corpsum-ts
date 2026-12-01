@@ -7,6 +7,7 @@ import {
 	normalizeCollocationVisualizationSettings,
 } from "@/lib/visualization-types";
 import { getQueryWithFacetting } from "@/utils/corpus-query";
+import { getQueryDisplayName } from "@/utils/query-display-name";
 import type { components } from "~/lib/noske-types";
 
 type CollxResponse = components["schemas"]["10_collx"];
@@ -303,8 +304,13 @@ const wordClouds = computed(() =>
 				<WordCloudGraph
 					v-if="!collocationsLoading[index]"
 					:color="query.color"
-					:query-label="query.userInput"
-					:title="t('collocationsTitle', { mode: t(mode), query: query.userInput })"
+					:query-label="getQueryDisplayName(query, query.userInput)"
+					:title="
+						t('collocationsTitle', {
+							mode: t(mode),
+							query: getQueryDisplayName(query, query.userInput),
+						})
+					"
 					:words="wordClouds[index] ?? []"
 				/>
 			</div>
