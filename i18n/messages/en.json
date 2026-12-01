@@ -644,6 +644,12 @@
 		"failed": "Publishing failed.",
 		"missingResults": "Cannot publish yet. {count} cached result(s) are missing; view or refresh the selected visualization panels first."
 	},
+	"PublicPanelsPage": {
+		"browse": "Browse published panels",
+		"description": "Explore visualizations shared by CorpSum users.",
+		"loading": "Loading published panels…",
+		"empty": "There are no public panels yet."
+	},
 	"PublishedPanelsPage": {
 		"title": "Published panels",
 		"tableTitle": "Title",

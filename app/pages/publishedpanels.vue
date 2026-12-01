@@ -66,6 +66,11 @@ async function hide() {
 			<DocumentationLink slug="veroeffentlichte-panels" />
 		</div>
 		<AppDescription name="veroeffentlichte-panels" class="mb-4" />
+		<div class="mb-4">
+			<NuxtLinkLocale :to="{ name: 'v' }" class="w-fit text-sm underline underline-offset-4">
+				{{ t("PublicPanelsPage.browse") }}
+			</NuxtLinkLocale>
+		</div>
 
 		<div class="overflow-x-auto rounded-md border">
 			<Table class="w-full text-sm">

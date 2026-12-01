@@ -100,6 +100,14 @@ onBeforeMount(async () => {
 								</NuxtLink>
 							</Button>
 						</div>
+						<div class="text-center">
+							<NuxtLinkLocale
+								:to="{ name: 'v' }"
+								class="w-fit text-sm underline underline-offset-4"
+							>
+								{{ t("PublicPanelsPage.browse") }}
+							</NuxtLinkLocale>
+						</div>
 						<div class="flex items-center gap-3 py-2 text-xs text-muted-foreground">
 							<div class="h-px flex-1 bg-border" />
 							<span>{{ t("LoginPage.or") }}</span>
