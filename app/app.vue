@@ -4,5 +4,6 @@
 		<NuxtLoadingIndicator />
 		<TailwindIndicator />
 		<NuxtRouteAnnouncer />
+		<NoskeCredentialNotifications />
 	</NuxtLayout>
 </template>

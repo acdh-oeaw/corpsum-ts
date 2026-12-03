@@ -1,5 +1,5 @@
 import { useQuery, type UseQueryOptions } from "@tanstack/vue-query";
-import createClient, { type Client } from "openapi-fetch";
+import type { Client } from "openapi-fetch";
 
 import { useGetNoskeinstances } from "@/composables/use-get-noskeinstances";
 import type { paths } from "~/lib/noske-types";
@@ -32,9 +32,7 @@ export function useNoskeClient(
 		if (!enabled.value) return null;
 		if (!instance.value) return null;
 		if (resolvedId.value && instance.value._id !== resolvedId.value) return null;
-		const noskeClient = createClient<paths>({
-			baseUrl: `/api/noske/${instance.value._id}`,
-		});
+		const noskeClient = createNoskeClient(instance.value._id);
 		noskeClient.use({
 			onResponse({ request, response }) {
 				recordNoskeCacheMetadataFromResponse(request, response);
