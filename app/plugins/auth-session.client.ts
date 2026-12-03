@@ -48,6 +48,7 @@ export default defineNuxtPlugin((nuxtApp) => {
 
 	globalThis.$fetch = globalThis.$fetch.create({
 		onResponseError({ response }) {
+			notifyNoskeCredentialRejection(response.url, response.headers);
 			if (
 				response.status === 401 &&
 				response._data?.statusMessage === "Session expired or invalid"
