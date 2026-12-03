@@ -1,9 +1,11 @@
 import { defineEventHandler, getHeaders, getQuery, readBody, setHeader } from "h3";
 
+import { noskeCredentialRejectionHeader } from "~/lib/noske-credential-feedback";
 import type { components } from "~/lib/noske-types";
 import { retrieveCorpusInfo } from "~/server/utils/corpus-info-cache";
 import { decryptCredentialPassword } from "~/server/utils/credentials";
 import { requireReadableNoske } from "~/server/utils/noske";
+import { checkNoskeCredential } from "~/server/utils/noske-credential-check";
 import { resolveNoskeTargetPath } from "~/server/utils/noske-path";
 import {
 	createNoskeCacheIdentity,
@@ -99,7 +101,24 @@ export default defineEventHandler(async (event) => {
 
 	const targetPath = targetSegments.length > 0 ? `/${targetSegments.join("/")}` : "/";
 	const upstreamPath = resolveNoskeTargetPath(noske.version, targetPath);
-	const fetcher = $fetch as (input: string, opts: unknown) => Promise<unknown>;
+	const fetchNoskeUpstream = $fetch as (input: string, opts: unknown) => Promise<unknown>;
+	async function fetchNoskeWithCredentialFeedback(input: string, opts: unknown) {
+		try {
+			return await fetchNoskeUpstream(input, opts);
+		} catch (error) {
+			const details: NoskeFetchError = isRecord(error) ? error : {};
+			const status = details.response?.status ?? details.statusCode;
+			if (
+				authheader &&
+				(status === 401 ||
+					(status === 403 && (await checkNoskeCredential(noske, authheader)) === "rejected"))
+			) {
+				setHeader(event, noskeCredentialRejectionHeader, "1");
+				throw createError({ statusCode: status, statusMessage: "NoSketch credentials rejected" });
+			}
+			throw error;
+		}
+	}
 	const proxyHeaders: Record<string, string> = {};
 	const cacheEligible = targetPath !== "/search/corp_info" && isNoskeCacheEligible(targetPath);
 	const refreshCache = isNoskeCacheRefresh(headers);
@@ -123,7 +142,7 @@ export default defineEventHandler(async (event) => {
 			userId: noske.authentication === "basic" ? user._id.toString() : null,
 			refresh: refreshCache,
 			fetch: () =>
-				fetcher(upstreamPath, {
+				fetchNoskeWithCredentialFeedback(upstreamPath, {
 					headers: proxyHeaders,
 					baseURL: noske.base,
 					method,
@@ -166,7 +185,7 @@ export default defineEventHandler(async (event) => {
 		const startedAt = performance.now();
 		let data: unknown;
 		try {
-			data = await fetcher(upstreamPath, {
+			data = await fetchNoskeWithCredentialFeedback(upstreamPath, {
 				headers: proxyHeaders,
 				baseURL: noske.base,
 				method,
@@ -210,7 +229,7 @@ export default defineEventHandler(async (event) => {
 
 	const startedAt = performance.now();
 	try {
-		return await fetcher(upstreamPath, {
+		return await fetchNoskeWithCredentialFeedback(upstreamPath, {
 			headers: proxyHeaders,
 			baseURL: noske.base,
 			method,
