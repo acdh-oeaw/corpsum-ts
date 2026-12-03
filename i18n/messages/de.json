@@ -417,6 +417,10 @@
 			"required": "Benutzername und Passwort sind erforderlich.",
 			"saved": "Zugangsdaten gespeichert.",
 			"deleted": "Zugangsdaten gelöscht.",
+			"rejected": "NoSketch hat den Benutzernamen oder das Passwort abgelehnt.",
+			"verificationUnavailable": "Die Zugangsdaten konnten bei NoSketch nicht überprüft werden. Versuchen Sie es später erneut.",
+			"expired": "Ihre NoSketch-Zugangsdaten sind möglicherweise abgelaufen oder wurden widerrufen. Aktualisieren Sie sie, um fortzufahren.",
+			"expiredForInstance": "Ihre NoSketch-Zugangsdaten für {instance} sind möglicherweise abgelaufen oder wurden widerrufen. Aktualisieren Sie sie, um fortzufahren.",
 			"saveFailed": "Zugangsdaten konnten nicht gespeichert werden.",
 			"deleteFailed": "Zugangsdaten konnten nicht gelöscht werden."
 		},

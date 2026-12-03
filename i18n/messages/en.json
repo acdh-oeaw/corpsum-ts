@@ -417,6 +417,10 @@
 			"required": "Username and password are required.",
 			"saved": "Credentials saved.",
 			"deleted": "Credentials deleted.",
+			"rejected": "NoSketch rejected this username or password.",
+			"verificationUnavailable": "Could not verify credentials with NoSketch. Try again later.",
+			"expired": "Your NoSketch credentials may have expired or been revoked. Update them to continue.",
+			"expiredForInstance": "Your NoSketch credentials for {instance} may have expired or been revoked. Update them to continue.",
 			"saveFailed": "Could not save credentials.",
 			"deleteFailed": "Could not delete credentials."
 		},
