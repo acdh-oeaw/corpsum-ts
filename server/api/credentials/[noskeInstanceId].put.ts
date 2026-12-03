@@ -1,10 +1,10 @@
 import { getRouterParam, readBody } from "h3";
 
-import { noskeCredentialSaveErrors } from "~/lib/noske-credential-feedback";
 import { encryptCredentialPassword } from "~/server/utils/credentials";
 import { requireReadableNoske } from "~/server/utils/noske";
 import { checkNoskeCredential } from "~/server/utils/noske-credential-check";
 import { requireUser } from "~/server/utils/user";
+import { noskeCredentialSaveErrors } from "~/shared/noske-credential-feedback";
 
 interface CredentialPayload {
 	username: string;

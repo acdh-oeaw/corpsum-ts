@@ -1,7 +1,7 @@
 import createClient from "openapi-fetch";
 
-import { noskeCredentialRejectionHeader } from "~/lib/noske-credential-feedback";
 import type { paths } from "~/lib/noske-types";
+import { noskeCredentialRejectionHeader } from "~/shared/noske-credential-feedback";
 
 export const noskeCredentialRejectedEvent = "noske-credential-rejected";
 

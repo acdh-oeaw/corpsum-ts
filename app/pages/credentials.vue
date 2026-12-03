@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { noskeCredentialSaveErrors } from "~/lib/noske-credential-feedback";
 import type { PopulatedNoskeDocument } from "~/server/api/noskeinstances.get.ts";
+import { noskeCredentialSaveErrors } from "~/shared/noske-credential-feedback";
 
 interface CredentialListItem {
 	noskeinstance: string;

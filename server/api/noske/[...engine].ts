@@ -1,6 +1,5 @@
 import { defineEventHandler, getHeaders, getQuery, readBody, setHeader } from "h3";
 
-import { noskeCredentialRejectionHeader } from "~/lib/noske-credential-feedback";
 import type { components } from "~/lib/noske-types";
 import { retrieveCorpusInfo } from "~/server/utils/corpus-info-cache";
 import { decryptCredentialPassword } from "~/server/utils/credentials";
@@ -16,6 +15,7 @@ import {
 	setNoskeCacheHeaders,
 } from "~/server/utils/noske-query-cache";
 import { requireUser } from "~/server/utils/user";
+import { noskeCredentialRejectionHeader } from "~/shared/noske-credential-feedback";
 
 interface NoskeFetchError {
 	message?: unknown;
