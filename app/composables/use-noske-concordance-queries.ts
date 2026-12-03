@@ -1,7 +1,6 @@
 import { useQueries } from "@tanstack/vue-query";
-import createClient from "openapi-fetch";
 
-import type { components, paths } from "~/lib/noske-types";
+import type { components } from "~/lib/noske-types";
 
 type ConcordanceResponse = components["schemas"]["06_concordance"];
 
@@ -31,9 +30,7 @@ export function useNoskeConcordanceQueries(
 				queryKey: descriptor.queryKey,
 				enabled: descriptor.enabled && Boolean(descriptor.noske),
 				async queryFn() {
-					const client = createClient<paths>({
-						baseUrl: `/api/noske/${descriptor.noske}`,
-					});
+					const client = createNoskeClient(descriptor.noske);
 					client.use({
 						onResponse({ request, response }) {
 							recordNoskeCacheMetadataFromResponse(request, response);

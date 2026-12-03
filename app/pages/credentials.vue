@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PopulatedNoskeDocument } from "~/server/api/noskeinstances.get.ts";
+import { noskeCredentialSaveErrors } from "~/shared/noske-credential-feedback";
 
 interface CredentialListItem {
 	noskeinstance: string;
@@ -101,8 +102,14 @@ async function saveCredential(instance: PopulatedNoskeDocument) {
 		state.password = "";
 		state.success = t("CredentialsPage.messages.saved");
 		await refreshCredentials();
-	} catch {
-		state.error = t("CredentialsPage.messages.saveFailed");
+	} catch (error) {
+		const code = (error as { data?: { data?: { code?: string } } } | undefined)?.data?.data?.code;
+		state.error =
+			code === noskeCredentialSaveErrors.rejected
+				? t("CredentialsPage.messages.rejected")
+				: code === noskeCredentialSaveErrors.unavailable
+					? t("CredentialsPage.messages.verificationUnavailable")
+					: t("CredentialsPage.messages.saveFailed");
 	} finally {
 		state.isSaving = false;
 	}

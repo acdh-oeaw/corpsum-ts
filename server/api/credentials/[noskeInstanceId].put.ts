@@ -2,7 +2,9 @@ import { getRouterParam, readBody } from "h3";
 
 import { encryptCredentialPassword } from "~/server/utils/credentials";
 import { requireReadableNoske } from "~/server/utils/noske";
+import { checkNoskeCredential } from "~/server/utils/noske-credential-check";
 import { requireUser } from "~/server/utils/user";
+import { noskeCredentialSaveErrors } from "~/shared/noske-credential-feedback";
 
 interface CredentialPayload {
 	username: string;
@@ -35,13 +37,30 @@ export default defineEventHandler(async (event) => {
 		});
 	}
 
+	if (noske.authentication !== "basic") {
+		throw createError({ statusCode: 400, statusMessage: "NoSketch Basic authentication required" });
+	}
+
+	const username = payload.username.trim();
+	const validation = await checkNoskeCredential(
+		noske,
+		`Basic ${btoa(`${username}:${payload.password}`)}`,
+	);
+	if (validation !== "accepted") {
+		throw createError({
+			statusCode: validation === "rejected" ? 401 : 502,
+			statusMessage: "NoSketch credential verification failed",
+			data: { code: noskeCredentialSaveErrors[validation] },
+		});
+	}
+
 	const credentials = user.credentials;
 	const existing = credentials.find(
 		(credential) => credential.noskeinstance.toString() === noske._id.toString(),
 	);
 	const nextCredential = {
 		noskeinstance: noske._id,
-		username: payload.username.trim(),
+		username,
 		password: encryptCredentialPassword(payload.password),
 	};
 
