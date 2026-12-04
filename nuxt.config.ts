@@ -6,7 +6,7 @@ import * as v from "valibot";
 
 // noinspection ES6PreferShortImport
 import { defaultLocale, files } from "./app/config/i18n.config.ts";
-import { publicRuntimeConfigSchema, runtimeConfigSchema } from "./config/runtime-config";
+import { publicRuntimeConfigSchema, runtimeConfigSchema } from "./config/runtime-config.ts";
 import oxlintGlobals from "./modules/oxlint-globals.ts";
 
 const publicDefaults = {
