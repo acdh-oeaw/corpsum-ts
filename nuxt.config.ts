@@ -112,6 +112,8 @@ export default defineNuxtConfig({
 		"@nuxtjs/i18n",
 		"@vueuse/nuxt",
 		"nuxt-mongoose",
+		// TODO: Upgrade nuxt-studio when https://github.com/nuxt-content/nuxt-studio/pull/595 ships.
+		// Nuxt falls back to jiti (NUXT_B8023) because Studio 1.8.2 ships a broken media.js import.
 		"nuxt-studio",
 	],
 
