@@ -30,8 +30,8 @@
 	},
 	"DefaultLayout": {
 		"meta": {
-			"description": "ACDH-CH App",
-			"title": "ACDH-CH App",
+			"description": "Web application that enables user-friendly, dynamically generated queries in text corpora along different extralinguistic dimensions of variation (such as the dimensions time and space).",
+			"title": "CorpSum",
 			"twitter": "{'@acdh_oeaw'}"
 		},
 		"skip-to-main-content": "Skip to main content"
@@ -111,9 +111,9 @@
 		"switch-locale": "Switch to {locale}"
 	},
 	"Manifest": {
-		"name": "ACDH-CH App",
-		"short-name": "ACDH-CH App",
-		"description": "ACDH-CH App"
+		"name": "CorpSum",
+		"short-name": "CorpSum",
+		"description": "Web application that enables user-friendly, dynamically generated queries in text corpora along different extralinguistic dimensions of variation (such as the dimensions time and space)."
 	},
 	"FacettingModal": {
 		"actions": {
