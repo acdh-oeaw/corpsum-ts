@@ -27,7 +27,7 @@ jobs:
         os: [ubuntu-latest]
 
     steps:
-      - name: Checkout respository
+      - name: Checkout repository
         uses: actions/checkout@v6
 
       # Versions come from `packageManager` and `devEngines.runtime` in package.json.
@@ -49,32 +49,95 @@ jobs:
       - name: Typecheck
         run: pnpm run types:check
 
-      - name: Build app
-        run: pnpm run build
-        env:
-          NUXT_PUBLIC_APP_BASE_URL: "http://localhost:3000"
-          NUXT_PUBLIC_REDMINE_ID: "${{ vars.NUXT_PUBLIC_REDMINE_ID }}"
+  test-components:
+    name: Component tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
 
-      - name: Install Browsers for E2E tests
-        run: pnpm exec playwright install --with-deps
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Versions come from `packageManager` and `devEngines.runtime` in package.json.
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Test
-        run: pnpm run test
-        env:
-          TEST_USER: "${{ secrets.TEST_USER }}"
-          TEST_PASSWORD: "${{ secrets.TEST_PASSWORD }}"
-          NUXT_PUBLIC_API_BASE_URL: "${{ vars.K8S_SECRET_NUXT_PUBLIC_API_BASE_URL }}"
-          NUXT_PUBLIC_REDMINE_ID: "${{ vars.NUXT_PUBLIC_REDMINE_ID }}"
+        run: pnpm run test:ct
 
       - uses: actions/upload-artifact@v7
-        if: always()
+        if: ${{ !cancelled() }}
         with:
-          name: playwright-report
+          name: playwright-report-components
+          path: playwright-report/
+          retention-days: 30
+
+  test-e2e:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      NUXT_PUBLIC_APP_BASE_URL: "http://localhost:3000"
+      NUXT_PUBLIC_REDMINE_ID: "${{ vars.NUXT_PUBLIC_REDMINE_ID }}"
+
+    services:
+      # Port 27018 is the default in playwright.config.ts.
+      mongodb:
+        image: mongo:7.0
+        ports:
+          - 27018:27017
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ ping: 1 })'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      # Versions come from `packageManager` and `devEngines.runtime` in package.json.
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@v3
+        with:
+          cache: true
+          install: false
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build app
+        run: pnpm run build
+
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Test
+        run: pnpm run test:e2e --project=chromium
+        env:
+          # Only used for the throwaway database of this job.
+          NUXT_AUTH_SECRET: "e2e-auth-secret-which-is-not-used-elsewhere"
+          NUXT_JWT_EXPIRATION: "3600000"
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-e2e
           path: playwright-report/
           retention-days: 30
 
   build-deploy:
     if: ${{ github.event_name == 'push' }}
-    needs: [validate]
+    needs: [validate, test-components, test-e2e]
     uses: ./.github/workflows/build-deploy.yml
     secrets: inherit
