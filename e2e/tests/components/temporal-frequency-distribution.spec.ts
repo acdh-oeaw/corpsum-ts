@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/experimental-ct-vue";
+import type { Locator, Page } from "@playwright/test";
 
 import {
 	aggregateTemporalFrequencies,
@@ -78,6 +79,14 @@ function componentProps(overrides = {}) {
 	};
 }
 
+async function expectTooltip(page: Page, trigger: Locator, text: string) {
+	await page.mouse.move(0, 0);
+	await trigger.hover();
+	await expect(page.getByText(text)).toBeVisible();
+	await page.mouse.move(0, 0);
+	await expect(page.getByText(text)).toHaveCount(0);
+}
+
 test.describe("temporal visualization component", () => {
 	test("groups and names interactive controls", async ({ mount, page }) => {
 		const component = await mount(TemporalFrequencyDistribution, { props: componentProps() });
@@ -88,8 +97,9 @@ test.describe("temporal visualization component", () => {
 		await expect(component.getByRole("toolbar", { name: "Time-series controls" })).toBeVisible();
 		await expect(component.getByRole("toolbar", { name: "Query controls" })).toHaveCount(0);
 		await expect(component.getByRole("button", { name: "Query details" })).toBeVisible();
-		await expect(component.getByRole("button", { name: "Query details" })).toHaveAttribute(
-			"title",
+		await expectTooltip(
+			page,
+			component.getByRole("button", { name: "Query details" }),
 			"Show query details and cache controls.",
 		);
 		await component.getByRole("button", { name: "Query details" }).click();
@@ -99,7 +109,11 @@ test.describe("temporal visualization component", () => {
 		);
 		await page.keyboard.press("Escape");
 		await expect(component.getByRole("toolbar", { name: "Interval chart controls" })).toBeVisible();
-		await expect(component.getByRole("toolbar", { name: "Source data controls" })).toBeVisible();
+		await expect(
+			component
+				.getByRole("toolbar", { name: "Time-series controls" })
+				.getByRole("button", { name: "Show data" }),
+		).toBeVisible();
 		await expect(component.getByRole("button", { name: "Absolute" })).toBeVisible();
 		await expect(component.getByRole("button", { name: "Relative" })).toBeVisible();
 		await expect(component.getByRole("button", { name: "Absolute" })).toHaveAttribute(
@@ -124,20 +138,24 @@ test.describe("temporal visualization component", () => {
 		]) {
 			await expect(component.getByLabel(label)).toBeVisible();
 		}
-		await expect(component.getByLabel("Time unit")).toHaveAttribute(
-			"title",
+		await expectTooltip(
+			page,
+			component.getByLabel("Time unit"),
 			"Choose the time unit used to bucket the time-series chart.",
 		);
-		await expect(component.getByLabel("Start date")).toHaveAttribute(
-			"title",
+		await expectTooltip(
+			page,
+			component.getByLabel("Start date"),
 			"Set the first date included in the temporal frequency range.",
 		);
-		await expect(component.getByLabel("End date (exclusive)")).toHaveAttribute(
-			"title",
+		await expectTooltip(
+			page,
+			component.getByLabel("End date (exclusive)"),
 			"Set the exclusive end date for the temporal frequency range.",
 		);
-		await expect(component.getByLabel("Interval size")).toHaveAttribute(
-			"title",
+		await expectTooltip(
+			page,
+			component.getByLabel("Interval size"),
 			"Choose how many selected time units are combined into each interval.",
 		);
 		await expect(
@@ -259,7 +277,7 @@ test.describe("temporal visualization component", () => {
 		await expect(component.getByRole("toolbar", { name: "Abfragesteuerung" })).toHaveCount(0);
 		await expect(component.getByRole("button", { name: "Abfragedetails" })).toBeVisible();
 		await component.getByRole("button", { name: "Relativ" }).hover();
-		await expect(page.getByText("Relative Frequenzen anzeigen.")).toBeVisible();
+		await expect(page.getByText("Relative Frequenzen pro Million Token anzeigen.")).toBeVisible();
 		expect(missingKeys).toStrictEqual([]);
 	});
 
