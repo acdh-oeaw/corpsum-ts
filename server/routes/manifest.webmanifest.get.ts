@@ -1,10 +1,11 @@
 import { createI18n } from "vue-i18n";
 
+import de from "~/i18n/messages/de.json";
 import en from "~/i18n/messages/en.json";
 
 const locale = "en";
 
-const { t } = createI18n({ legacy: false, locale, messages: { en } }).global;
+const { t } = createI18n({ legacy: false, locale, messages: { de, en } }).global;
 
 const manifest = {
 	name: t("Manifest.name"),
