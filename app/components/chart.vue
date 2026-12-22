@@ -112,21 +112,27 @@ function renderTooltipContent(
 }
 
 const chartData = computed(() => {
-	const rows = alignChartSeriesData(props.series.map((entry) => entry.data))
-		.map((row) => {
-			if (!percent.value) return row;
-			const total = row.reduce((sum, [, value]) => sum + value, 0);
-			return row.map(([domain, value]) => [domain, total > 0 ? value / total : 0] satisfies Datum);
-		})
-		.filter((row) => row.some(([, value]) => value !== 0));
+	const total = (row: Array<Datum>) => row.reduce((sum, [, value]) => sum + value, 0);
+	const toDisplayRow = (row: Array<Datum>) => {
+		if (!percent.value) return row;
+		const rowTotal = total(row);
+		return row.map(
+			([domain, value]) => [domain, rowTotal > 0 ? value / rowTotal : 0] satisfies Datum,
+		);
+	};
+	const rows = alignChartSeriesData(props.series.map((entry) => entry.data)).filter((row) =>
+		row.some(([, value]) => value !== 0),
+	);
 	if (props.sortCategories && props.chartType !== "line" && props.chartType !== "donut") {
-		const total = (row: Array<Datum>) => row.reduce((sum, [, value]) => sum + value, 0);
+		// Sort by the original totals, because percent rows all add up to the same value.
 		const direction = props.sortOrder === "descending" ? -1 : 1;
 		const sorted = rows.toSorted((a, b) => direction * (total(a) - total(b)));
-		const limited = props.rowLimit === undefined ? sorted : sorted.slice(0, props.rowLimit);
+		const limited = (props.rowLimit === undefined ? sorted : sorted.slice(0, props.rowLimit)).map(
+			toDisplayRow,
+		);
 		return props.orientation === "horizontal" ? limited.toReversed() : limited;
 	}
-	return props.rowLimit === undefined ? rows : rows.slice(0, props.rowLimit);
+	return (props.rowLimit === undefined ? rows : rows.slice(0, props.rowLimit)).map(toDisplayRow);
 });
 const renderScatterPoints = computed(
 	() => chartData.value.length * props.series.length <= maximumScatterPointCount,
