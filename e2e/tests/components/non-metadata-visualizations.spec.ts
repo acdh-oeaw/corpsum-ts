@@ -287,24 +287,24 @@ test.describe("non-metadata visualization contracts", () => {
 		await expect(component.getByText("Word-form frequencies", { exact: true })).toHaveCount(0);
 		await expect(component.getByRole("alert")).toHaveCount(0);
 		await expect(component.getByRole("toolbar", { name: "Source data controls" })).toHaveCount(0);
-		await expect(component.getByTestId("chart")).toHaveAttribute(
+		await expect(component.getByTestId("chart").and(component.getByTitle("alpha"))).toHaveAttribute(
 			"data-series",
 			JSON.stringify([
-				{
-					color: "#dc2626",
-					name: "wordrow: alpha (corpus-a / sub-a)",
-					data: [["Alpha", 1.5]],
-				},
-				{ color: "#2563eb", name: "lemmarow: beta (corpus-b)", data: [] },
+				{ color: "#dc2626", name: "wordrow: alpha (corpus-a / sub-a)", data: [["Alpha", 1.5]] },
 			]),
 		);
-		await component.update({ props: { data: [] } });
-		await expect(component.getByTestId("chart")).toHaveAttribute(
+		await expect(component.getByTestId("chart").and(component.getByTitle("beta"))).toHaveAttribute(
 			"data-series",
-			JSON.stringify([
-				{ color: "#dc2626", name: "wordrow: alpha (corpus-a / sub-a)", data: [] },
-				{ color: "#2563eb", name: "lemmarow: beta (corpus-b)", data: [] },
-			]),
+			JSON.stringify([{ color: "#2563eb", name: "lemmarow: beta (corpus-b)", data: [] }]),
+		);
+		await component.update({ props: { data: [] } });
+		await expect(component.getByTestId("chart").and(component.getByTitle("alpha"))).toHaveAttribute(
+			"data-series",
+			JSON.stringify([{ color: "#dc2626", name: "wordrow: alpha (corpus-a / sub-a)", data: [] }]),
+		);
+		await expect(component.getByTestId("chart").and(component.getByTitle("beta"))).toHaveAttribute(
+			"data-series",
+			JSON.stringify([{ color: "#2563eb", name: "lemmarow: beta (corpus-b)", data: [] }]),
 		);
 		await component.update({ props: { data: [null, null] } });
 		expect(requests).toHaveLength(0);
