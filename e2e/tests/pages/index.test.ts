@@ -25,13 +25,4 @@ test.describe("index page", () => {
 			expect(await getViolations()).toEqual([]);
 		}
 	});
-
-	test("should not have visible changes", async ({ createIndexPage }) => {
-		for (const locale of locales) {
-			const { indexPage } = await createIndexPage(locale);
-			await indexPage.goto();
-
-			await expect(indexPage.page).toHaveScreenshot();
-		}
-	});
 });

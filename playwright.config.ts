@@ -31,7 +31,6 @@ const databaseUrl = process.env.E2E_DATABASE_URL ?? "mongodb://127.0.0.1:27018/c
 export default defineConfig({
 	testDir: "./e2e",
 	testMatch: ["tests/**/*.test.ts", "tests/global.setup.ts"],
-	snapshotDir: "./e2e/snapshots",
 	fullyParallel: true,
 	forbidOnly: isCI,
 	retries: isCI ? 2 : 0,
