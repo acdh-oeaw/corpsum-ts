@@ -30,6 +30,7 @@ const ids = {
 const objectId = (value: string) => ({ toString: () => value });
 
 const corpusInfo = {
+	name: "Corpus A",
 	attributes: [{ name: "word" }, { name: "lemma" }],
 	structs: ["doc.id", "doc.datum", "doc.region", "doc.docsrc", "doc.genre"],
 };
@@ -103,6 +104,10 @@ function makeVisualization() {
 }
 
 type ModelWithFind = { find: (filter: unknown) => Promise<Array<unknown>> };
+type ModelWithInfoCache = {
+	findById: (id: unknown) => { lean: () => Promise<unknown> };
+	collection: { updateOne: () => Promise<void> };
+};
 type CacheModel = {
 	findOne: (filter: { cacheKey: string }) => Promise<Record<string, unknown> | null>;
 };
@@ -115,6 +120,10 @@ function installDatabaseFakes(input: {
 	const noske = input.noske ?? makeNoske();
 	(QueryModel as unknown as ModelWithFind).find = async () => [query];
 	(NoskeModel as unknown as ModelWithFind).find = async () => [noske];
+	Object.assign(NoskeModel as unknown as ModelWithInfoCache, {
+		findById: () => ({ lean: async () => noske }),
+		collection: { updateOne: async () => {} },
+	} satisfies ModelWithInfoCache);
 	(NoskeQueryCacheModel as unknown as CacheModel).findOne = async ({ cacheKey }) => {
 		input.onCacheLookup?.(cacheKey);
 		return {
