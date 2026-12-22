@@ -1,6 +1,6 @@
 import "@fontsource-variable/inter/standard.css";
 import "@fontsource-variable/inter/standard-italic.css";
-import "@/styles/index.css";
+import "./index.css";
 
 import { beforeMount } from "@playwright/experimental-ct-vue/hooks";
 import { QueryClient, VueQueryPlugin } from "@tanstack/vue-query";

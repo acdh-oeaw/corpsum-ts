@@ -1,0 +1,4 @@
+@import "../app/styles/index.css";
+
+/* Tailwind only scans the Vite root, which is this directory in component tests. */
+@source "../app";
