@@ -72,6 +72,7 @@ import { useNoskeCorpusInfoQueries } from "@/composables/use-noske-corp-info-que
 import { useNoskeFreqMlQueries } from "@/composables/use-noske-freqml-queries";
 import { useTranslations } from "@/composables/use-translations";
 import { categoryColors } from "@/utils/colors";
+import { createNoskeClient } from "@/utils/create-noske-client";
 import de from "~/i18n/messages/de.json";
 import en from "~/i18n/messages/en.json";
 
@@ -112,6 +113,7 @@ Object.assign(globalThis, {
 	$fetch: componentFetch,
 	computed,
 	createNoskeCacheHeaders,
+	createNoskeClient,
 	categoryColors,
 	h,
 	navigateTo: async (route: unknown) => route,
