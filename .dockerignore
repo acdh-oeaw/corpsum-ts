@@ -40,6 +40,13 @@ dist
 
 ## .dockerignore ##
 
+# local files that must not end up in images
+/backups/
+/plans/
+/docs/research/
+.agents/
+.codex/
+
 # git
 .git/
 .gitattributes

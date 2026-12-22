@@ -56,13 +56,13 @@ can resolve. If you use the Compose MongoDB service but run Nuxt with `pnpm dev`
 
 The canonical local deployment uses `docker-compose.yaml`.
 
-Before starting Compose, make sure the dump directory configured in `local.env` exists:
+Before starting Compose, make sure the host directories configured in `local.env` exist:
 
 ```bash
 set -a
 . ./local.env
 set +a
-mkdir -p "$DOCKER_MONGODUMPS_DIR"
+mkdir -p "$DOCKER_MONGODATA_DIR" "$DOCKER_MONGODUMPS_DIR"
 ```
 
 Start the stack:
@@ -73,8 +73,8 @@ podman compose --env-file local.env up --build
 
 Compose starts:
 
-- `corpsum-mongodb`: MongoDB 7.0, exposed on `127.0.0.1:27017`. Data is in the
-  `mongodata` volume.
+- `corpsum-mongodb`: MongoDB 7.0, exposed on `127.0.0.1:27017`. Data is in
+  `DOCKER_MONGODATA_DIR` on the host.
 - `corpsum-app`: the Dockerfile `dev` target, using `local.env`, exposed at
   `http://localhost:3001`.
 
@@ -202,6 +202,7 @@ If no separate credential secret is configured, the app uses the auth secret as 
 | `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | no         | public/build | Google Search Console verification token.                                                       |
 | `MONGO_ROOT_USER`                      | local only | Compose      | MongoDB root username for the local Compose service.                                            |
 | `MONGO_ROOT_PASSWORD`                  | local only | Compose      | MongoDB root password for the local Compose service.                                            |
+| `DOCKER_MONGODATA_DIR`                 | local only | Compose      | Host directory bind-mounted to MongoDB `/data/db`.                                              |
 | `DOCKER_MONGODUMPS_DIR`                | local only | Compose      | Host directory bind-mounted to MongoDB `/data/dumps`.                                           |
 
 For GitHub sign-in, create a GitHub OAuth app and set its callback URL to

@@ -12,13 +12,13 @@ interface Options {
 type Env = Record<string, string>;
 
 function printHelp() {
-	console.log(`Create a MongoDB dump through the Docker Compose MongoDB service.
+	console.log(`Create a MongoDB dump through the Compose MongoDB service.
 
 Usage:
   pnpm db:dump [options]
 
 Options:
-  --env-file <path>  Environment file used by docker compose. Default: local.env
+  --env-file <path>  Environment file used by podman compose. Default: local.env
   --service <name>   MongoDB compose service. Default: corpsum-mongodb
   --output-dir <dir> Directory inside the MongoDB container. Default: /data/dumps
   --name <file>      Archive file name. Default: <database>-<timestamp>.archive.gz
@@ -169,7 +169,7 @@ mongodump \\
 	--gzip
 `;
 
-	const dockerArgs = [
+	const composeArgs = [
 		"compose",
 		"--env-file",
 		options.envFile,
@@ -188,7 +188,7 @@ mongodump \\
 	console.log(`Creating MongoDB dump for database "${databaseName}"...`);
 	console.log(`Container output: ${outputPath}`);
 
-	const result = spawnSync("docker", dockerArgs, {
+	const result = spawnSync("podman", composeArgs, {
 		stdio: "inherit",
 	});
 
