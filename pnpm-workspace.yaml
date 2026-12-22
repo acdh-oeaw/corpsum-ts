@@ -10,6 +10,10 @@ allowBuilds:
   simple-git-hooks: true
   unrs-resolver: true
   vue-demi: true
+blockExoticSubdeps: true
+engineStrict: true
 minimumReleaseAge: 4320
+shellEmulator: true
+trustPolicy: no-downgrade
 overrides:
   nuxt-mongoose>mongoose: $mongoose

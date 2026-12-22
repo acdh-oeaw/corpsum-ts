@@ -24,15 +24,12 @@ helpers live in `server/`; shared/generated types live in `lib/`.
 
 ## Requirements
 
-- [Node.js 26.x](https://nodejs.org/en/download)
-- [pnpm 11.0.4](https://pnpm.io/installation)
-- Docker and Docker Compose for the local deployment
+- [Node.js 26.15.1 or later 26.x](https://nodejs.org/en/download)
+- [pnpm 12.30.1](https://pnpm.io/installation)
+- Rootless Podman with a Compose provider (`docker-compose` or the Docker Compose plugin) for the local deployment
 
-Corepack can activate the repository pnpm version:
-
-```bash
-corepack enable
-```
+Install pnpm with `npm install --global pnpm@12.30.1`. Corepack does not support pnpm 12. When running
+package scripts, pnpm downloads the Node.js version required by `devEngines.runtime`.
 
 ## Local Development
 
@@ -55,43 +52,44 @@ When running Nuxt directly on the host, `DATABASE_URL` must point to a MongoDB h
 can resolve. If you use the Compose MongoDB service but run Nuxt with `pnpm dev`, change the host in
 `DATABASE_URL` from `corpsum-mongodb` to `localhost`.
 
-## Local Docker Deployment
+## Local Podman Deployment
 
 The canonical local deployment uses `docker-compose.yaml`.
 
-Before starting Compose, make sure the host directories configured in `local.env` exist:
+Before starting Compose, make sure the dump directory configured in `local.env` exists:
 
 ```bash
 set -a
 . ./local.env
 set +a
-mkdir -p "$DOCKER_MONGODATA_DIR" "$DOCKER_MONGODUMPS_DIR"
+mkdir -p "$DOCKER_MONGODUMPS_DIR"
 ```
 
 Start the stack:
 
 ```bash
-docker compose --env-file local.env up --build
+podman compose --env-file local.env up --build
 ```
 
 Compose starts:
 
-- `corpsum-mongodb`: MongoDB 7.0, exposed on host port `27017`.
+- `corpsum-mongodb`: MongoDB 7.0, exposed on `127.0.0.1:27017`. Data is in the
+  `mongodata` volume.
 - `corpsum-app`: the Dockerfile `dev` target, using `local.env`, exposed at
   `http://localhost:3001`.
 
 The entire repository is mounted into the app container, so changes to translations, configuration,
 public assets, and source files are visible to Nuxt. Nuxt reloads or restarts as appropriate for
-the changed file. Container dependencies and generated `.nuxt` files use separate Docker volumes,
+the changed file. Container dependencies and generated `.nuxt` files use separate volumes,
 keeping them independent of the host installation. Dependencies are installed from the lockfile on
 container startup. After changing `package.json` or `pnpm-lock.yaml` while it is running, restart the
 app container to install the updated dependencies:
 
 ```bash
-docker compose --env-file local.env restart corpsum-app
+podman compose --env-file local.env restart corpsum-app
 ```
 
-To add a dependency from inside the container, run `docker compose --env-file local.env exec
+To add a dependency from inside the container, run `podman compose --env-file local.env exec
 corpsum-app pnpm add <package>` (or `pnpm add -D <package>` for a development dependency), then
 restart the app container. The updated manifest and lockfile are written to the repository.
 
@@ -204,7 +202,6 @@ If no separate credential secret is configured, the app uses the auth secret as 
 | `NUXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | no         | public/build | Google Search Console verification token.                                                       |
 | `MONGO_ROOT_USER`                      | local only | Compose      | MongoDB root username for the local Compose service.                                            |
 | `MONGO_ROOT_PASSWORD`                  | local only | Compose      | MongoDB root password for the local Compose service.                                            |
-| `DOCKER_MONGODATA_DIR`                 | local only | Compose      | Host directory bind-mounted to MongoDB `/data/db`.                                              |
 | `DOCKER_MONGODUMPS_DIR`                | local only | Compose      | Host directory bind-mounted to MongoDB `/data/dumps`.                                           |
 
 For GitHub sign-in, create a GitHub OAuth app and set its callback URL to
@@ -216,7 +213,7 @@ For GitHub sign-in, create a GitHub OAuth app and set its callback URL to
 ```bash
 pnpm dev                 # run Nuxt locally with local.env
 pnpm build               # build the production bundle with local.env
-pnpm db:dump             # create a MongoDB archive dump through docker compose
+pnpm db:dump             # create a MongoDB archive dump through podman compose
 pnpm github:env:sync     # sync dev.env to the review/dev GitHub environment
 pnpm start               # preview the built app locally
 pnpm generate            # generate a static build when applicable

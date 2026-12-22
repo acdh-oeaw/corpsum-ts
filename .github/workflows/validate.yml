@@ -24,23 +24,18 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        node-version: [26.x]
         os: [ubuntu-latest]
 
     steps:
       - name: Checkout respository
         uses: actions/checkout@v6
 
-      # necessary because `actions/setup-node` does not yet support `corepack`.
-      # @see https://github.com/actions/setup-node/issues/531
-      - name: Install pnpm
-        uses: pnpm/action-setup@v6
-
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v6
+      # Versions come from `packageManager` and `devEngines.runtime` in package.json.
+      - name: Install pnpm and Node.js
+        uses: pnpm/setup@v3
         with:
-          node-version: ${{ matrix.node-version }}
-          cache: "pnpm"
+          cache: true
+          install: false
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile

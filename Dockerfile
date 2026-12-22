@@ -4,24 +4,23 @@
 # @see https://sharp.pixelplumbing.com/install#linux-memory-allocator
 
 # build
-FROM node:26-slim AS base
+FROM node:26.15.1-slim AS base
 
 RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
 	&& rm -rf /var/lib/apt/lists/*
 
-ENV COREPACK_HOME=/opt/corepack
+# Keep in sync with `packageManager` in package.json.
+RUN npm install --global pnpm@12.30.1
 
-RUN npm install --global corepack@0.36.0 && corepack enable && \
-	mkdir "$COREPACK_HOME" && chown node:node "$COREPACK_HOME"
+# Node.js is provided by the base image.
+ENV PNPM_CONFIG_RUNTIME=false
 
 RUN mkdir /app && chown -R node:node /app
 WORKDIR /app
 
 USER node
 
-RUN corepack install --global pnpm@11.0.4
-
-COPY --chown=node:node .npmrc package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
 # Keep dependency lifecycle work cacheable independently of the application source.
 RUN --mount=type=cache,id=pnpm-store,target=/home/node/.local/share/pnpm/store,uid=1000,gid=1000 \
@@ -54,7 +53,7 @@ ENV NODE_ENV=production
 RUN pnpm run build
 
 # serve
-FROM node:26-alpine AS serve
+FROM node:26.15.1-alpine AS serve
 
 RUN mkdir /app && chown -R node:node /app
 WORKDIR /app
