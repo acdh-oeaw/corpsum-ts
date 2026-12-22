@@ -234,12 +234,15 @@ test.describe("temporal visualization component", () => {
 		await expect(component.getByRole("button", { name: "Hide data" })).toHaveCount(0);
 	});
 
-	test("shows localized invalid range and mapping notices", async ({ mount }) => {
+	test("keeps the date range valid and shows localized mapping notices", async ({ mount }) => {
 		const component = await mount(TemporalFrequencyDistribution, { props: componentProps() });
-		await component.getByLabel("Start date").fill("2020-04-01");
-		await expect(component.getByRole("alert")).toHaveText(
-			"The exclusive end date must be later than the start date.",
+		await component.getByLabel("Start date").press("End");
+		await expect(component.getByLabel("Start date")).toHaveAttribute("aria-valuetext", "Jan 2020");
+		await expect(component.getByLabel("End date (exclusive)")).toHaveAttribute(
+			"aria-valuetext",
+			"Feb 2020",
 		);
+		await expect(component.getByRole("alert")).toHaveCount(0);
 		await component.unmount();
 
 		const missing = await mount(TemporalFrequencyDistribution, {
@@ -292,7 +295,20 @@ test.describe("temporal visualization component", () => {
 	test("emits complete normalized settings after control changes", async ({ mount, page }) => {
 		const updates: Array<ReturnType<typeof normalizeTemporalFrequencyDistributionSettings>> = [];
 		const component = await mount(TemporalFrequencyDistribution, {
-			props: componentProps(),
+			props: componentProps({
+				data: [
+					{
+						Blocks: [
+							{
+								Items: [
+									{ Word: [{ n: "2020-01-01" }], frq: 3, reltt: 0.3 },
+									{ Word: [{ n: "2020-04-30" }], frq: 4, reltt: 0.4 },
+								],
+							},
+						],
+					},
+				],
+			}),
 			on: {
 				"update:settings": (settings: TemporalFrequencyDistributionSettings) =>
 					updates.push(settings),
@@ -301,8 +317,8 @@ test.describe("temporal visualization component", () => {
 		await component.getByRole("button", { name: "Relative" }).click();
 		await component.getByLabel("Time unit").click();
 		await page.getByRole("option", { name: "day", exact: true }).click();
-		await component.getByLabel("Start date").fill("2020-01-02");
-		await component.getByLabel("End date (exclusive)").fill("2020-05-01");
+		await component.getByLabel("Start date").press("ArrowRight");
+		await component.getByLabel("End date (exclusive)").press("End");
 		await component.getByLabel("Interval size").click();
 		await page.getByRole("option", { name: "5 days", exact: true }).click();
 		await component
@@ -350,8 +366,11 @@ test.describe("temporal visualization component", () => {
 			}),
 			on: { "update:settings": (settings) => updates.push(settings) },
 		});
-		await expect(component.getByLabel("Start date")).toHaveValue("2026-01-01");
-		await expect(component.getByLabel("End date (exclusive)")).toHaveValue("2029-01-01");
+		await expect(component.getByLabel("Start date")).toHaveAttribute("aria-valuetext", "2026");
+		await expect(component.getByLabel("End date (exclusive)")).toHaveAttribute(
+			"aria-valuetext",
+			"2029",
+		);
 		await expect(component.getByLabel("Start date")).toBeDisabled();
 		await expect.poll(() => updates.at(-1)?.rangeMode).toBe("auto");
 		expect(updates.at(-1)?.dateRange).toStrictEqual({
