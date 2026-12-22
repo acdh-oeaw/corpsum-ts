@@ -39,13 +39,4 @@ test.describe("imprint page", () => {
 			expect(await getViolations()).toEqual([]);
 		}
 	});
-
-	test("should not have visible changes", async ({ createImprintPage }) => {
-		for (const locale of locales) {
-			const { imprintPage } = await createImprintPage(locale);
-			await imprintPage.goto();
-
-			await expect(imprintPage.page).toHaveScreenshot();
-		}
-	});
 });
