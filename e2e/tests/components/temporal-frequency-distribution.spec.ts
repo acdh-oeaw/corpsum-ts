@@ -522,18 +522,18 @@ test.describe("temporal frequency aggregation", () => {
 		expect(
 			aggregateTemporalFrequencies(
 				[
-					{ date: utc("2019-12-31"), absolute: 100, relative: 10 },
-					{ date: utc("2020-01-03"), absolute: 2, relative: 0.2 },
-					{ date: utc("2020-01-20"), absolute: 3, relative: 0.3 },
-					{ date: utc("2020-03-01"), absolute: 4, relative: 0.4 },
+					{ date: utc("2019-12-31"), absolute: 100, relative: 100_000, norm: 1_000 },
+					{ date: utc("2020-01-03"), absolute: 2, relative: 2_000, norm: 1_000 },
+					{ date: utc("2020-01-20"), absolute: 3, relative: 1_000, norm: 3_000 },
+					{ date: utc("2020-03-01"), absolute: 4, relative: 4_000, norm: 1_000 },
 				],
 				{ start: utc("2020-01-01"), end: utc("2020-04-01") },
 				"month",
 			).map(({ date, ...frequency }) => ({ date: date.toISOString(), ...frequency })),
 		).toStrictEqual([
-			{ date: "2020-01-01T00:00:00.000Z", absolute: 5, relative: 0.5 },
+			{ date: "2020-01-01T00:00:00.000Z", absolute: 5, relative: 1_250, norm: 4_000 },
 			{ date: "2020-02-01T00:00:00.000Z", absolute: 0, relative: 0 },
-			{ date: "2020-03-01T00:00:00.000Z", absolute: 4, relative: 0.4 },
+			{ date: "2020-03-01T00:00:00.000Z", absolute: 4, relative: 4_000, norm: 1_000 },
 		]);
 	});
 
