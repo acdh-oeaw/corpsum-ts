@@ -1,6 +1,9 @@
 import { defaultLocale, isValidLocale } from "@/config/i18n.config";
 
 export default defineNuxtRouteMiddleware(async (to) => {
+	// Let unknown routes render the not-found page instead of redirecting to login.
+	if (to.matched.length === 0) return;
+
 	const auth = useAuth();
 	const routeLocale = to.path.split("/")[1] ?? "";
 	const locale = isValidLocale(routeLocale) ? routeLocale : defaultLocale;
