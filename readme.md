@@ -224,6 +224,17 @@ pnpm lint:check          # run code and style linters
 pnpm types:check         # run Nuxt type checking
 pnpm validate:noske-paths # validate server-side NoSketch path translation rules
 pnpm validate:noske-bonito # validate the generated Bonito spec against the CLARIN Bonito base
-pnpm test:e2e            # run Playwright tests
+pnpm test                # run component and browser tests in Chromium
+pnpm test:ct             # run Playwright component tests
+pnpm test:e2e            # run Playwright browser tests against the built app
 pnpm validate            # run formatting, linting, type checking, and tests
 ```
+
+The browser tests create a user, so they never use `DATABASE_URL`. Run `pnpm build`, make sure port
+3000 is free, and start a throwaway database first:
+
+```bash
+podman run -d --rm --name corpsum-e2e-mongo -p 127.0.0.1:27018:27017 docker.io/library/mongo:7.0
+```
+
+Set `E2E_DATABASE_URL` to use another test database.
