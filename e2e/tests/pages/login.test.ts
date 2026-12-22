@@ -2,6 +2,28 @@ import { locales } from "@/config/i18n.config";
 import { expect, test } from "~/e2e/lib/test";
 
 test.describe("login page", () => {
+	test("should show color scheme icon and labelled options", async ({ createI18n, page }) => {
+		for (const locale of locales) {
+			const i18n = await createI18n(locale);
+
+			await page.goto(`/${locale}/login`);
+
+			const trigger = page.getByRole("combobox", {
+				name: i18n.t("ColorSchemeToggle.change-color-scheme"),
+			});
+			await expect(trigger).toHaveText("");
+			await expect(trigger.locator("svg").first()).toBeVisible();
+
+			await trigger.click();
+			for (const name of ["system", "light", "dark"] as const) {
+				await expect(
+					page.getByRole("option", { name: i18n.t(`ColorSchemeToggle.color-schemes.${name}`) }),
+				).toBeVisible();
+			}
+			await page.keyboard.press("Escape");
+		}
+	});
+
 	test("should show login controls", async ({ createI18n, page }) => {
 		for (const locale of locales) {
 			const i18n = await createI18n(locale);
