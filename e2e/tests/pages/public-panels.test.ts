@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { signedOut } from "~/e2e/lib/auth-state";
+import { waitForHydration } from "~/e2e/lib/hydration";
 
 test.describe("public panel overview", () => {
 	test.use({ storageState: signedOut });
@@ -39,6 +40,7 @@ test.describe("public panel overview", () => {
 			}),
 		);
 		await page.goto("/en/login");
+		await waitForHydration(page);
 		await page.getByRole("link", { name: "Browse published panels" }).click();
 
 		await expect(page).toHaveURL(/\/en\/v$/u);
