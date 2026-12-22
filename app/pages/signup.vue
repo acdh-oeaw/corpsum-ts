@@ -135,6 +135,12 @@ watch(
 	},
 );
 
+// Before hydration, the browser would submit the form natively.
+const isMounted = ref(false);
+onMounted(() => {
+	isMounted.value = true;
+});
+
 onBeforeMount(async () => {
 	if (auth.isLoggedIn()) await navigateTo(homePath.value);
 });
@@ -154,7 +160,7 @@ onBeforeMount(async () => {
 				<ColorSchemeSwitcher />
 			</div>
 			<div :class="cn('mx-auto grid h-full max-w-96 gap-6', $attrs.class ?? '')">
-				<form class="my-auto" @submit.prevent="submitSignup">
+				<form class="my-auto" method="post" @submit.prevent="submitSignup">
 					<div class="grid gap-3">
 						<div class="grid gap-1">
 							<Label for="signup-username">{{ t("username") }}</Label>
@@ -263,7 +269,7 @@ onBeforeMount(async () => {
 						<p v-if="statusMessage" class="text-sm text-destructive" role="alert">
 							{{ statusMessage }}
 						</p>
-						<Button :disabled="isLoading" type="submit" variant="outline">
+						<Button :disabled="isLoading || !isMounted" type="submit" variant="outline">
 							{{ t("LoginPage.actions.createAccount") }}
 						</Button>
 						<div class="flex items-center justify-center gap-1 text-sm text-muted-foreground">

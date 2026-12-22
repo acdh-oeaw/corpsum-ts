@@ -47,6 +47,23 @@ test.describe("login page", () => {
 		}
 	});
 
+	test("should not submit credentials before the page is interactive", async ({
+		createI18n,
+		page,
+	}) => {
+		const i18n = await createI18n("en");
+		await page.route("**/_nuxt/**", (route) => route.abort());
+
+		for (const [pathname, label] of [
+			["/en/login", i18n.t("login")],
+			["/en/signup", i18n.t("LoginPage.actions.createAccount")],
+		] as const) {
+			await page.goto(pathname);
+			await expect(page.getByRole("button", { name: label, exact: true })).toBeDisabled();
+			await expect(page.locator("form")).toHaveAttribute("method", "post");
+		}
+	});
+
 	test("should show signup controls", async ({ createI18n, page }) => {
 		for (const locale of locales) {
 			const i18n = await createI18n(locale);
