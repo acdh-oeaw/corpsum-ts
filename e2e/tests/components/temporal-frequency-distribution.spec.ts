@@ -406,8 +406,8 @@ test.describe("temporal visualization component", () => {
 				},
 			}),
 		});
-		await expect(yearPrecision.getByLabel("Time unit")).toBeDisabled();
-		await expect(yearPrecision.getByLabel("Time unit")).toHaveText("year");
+		await expect(yearPrecision.getByRole("combobox", { name: "Time unit" })).toBeDisabled();
+		await expect(yearPrecision.getByRole("combobox", { name: "Time unit" })).toHaveText("year");
 		await expect(page.getByRole("option", { name: "day", exact: true })).toHaveCount(0);
 	});
 });
