@@ -2,6 +2,7 @@ import { createUrl } from "@acdh-oeaw/lib";
 
 import { locales } from "@/config/i18n.config";
 import { signedOut } from "~/e2e/lib/auth-state";
+import { waitForHydration } from "~/e2e/lib/hydration";
 import { expect, test } from "~/e2e/lib/test";
 
 const baseUrl = process.env.NUXT_PUBLIC_APP_BASE_URL!;
@@ -72,9 +73,9 @@ test.describe("i18n", () => {
 			[i18nDe.t("ImprintPage.meta.title"), i18nDe.t("DefaultLayout.meta.title")].join(" | "),
 		);
 
-		await page
-			.getByRole("link", { name: i18nDe.t("LocaleSwitcher.switch-locale", { locale: "Englisch" }) })
-			.click();
+		await waitForHydration(page);
+		await page.getByRole("button", { name: i18nDe.t("Navigation.language") }).click();
+		await page.getByRole("menuitem", { name: "Switch to EN" }).click();
 
 		const i18nEn = await createI18n("en");
 
