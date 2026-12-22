@@ -9,7 +9,8 @@ const props = defineProps<{
 </script>
 
 <template>
-	<main
+	<!-- Pages render their own `main` landmark via `MainContent`. -->
+	<div
 		:class="
 			cn(
 				'relative flex w-full flex-1 flex-col bg-background',
@@ -19,5 +20,5 @@ const props = defineProps<{
 		"
 	>
 		<slot />
-	</main>
+	</div>
 </template>
