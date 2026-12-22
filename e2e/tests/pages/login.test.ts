@@ -1,7 +1,10 @@
 import { locales } from "@/config/i18n.config";
+import { signedOut } from "~/e2e/lib/auth-state";
 import { expect, test } from "~/e2e/lib/test";
 
 test.describe("login page", () => {
+	test.use({ storageState: signedOut });
+
 	test("should show color scheme icon and labelled options", async ({ createI18n, page }) => {
 		for (const locale of locales) {
 			const i18n = await createI18n(locale);

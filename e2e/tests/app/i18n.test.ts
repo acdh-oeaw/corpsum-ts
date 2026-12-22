@@ -1,6 +1,7 @@
 import { createUrl } from "@acdh-oeaw/lib";
 
 import { locales } from "@/config/i18n.config";
+import { signedOut } from "~/e2e/lib/auth-state";
 import { expect, test } from "~/e2e/lib/test";
 
 const baseUrl = process.env.NUXT_PUBLIC_APP_BASE_URL!;
@@ -31,6 +32,17 @@ test.describe("i18n", () => {
 			await page.goto("/");
 			await expect(page).toHaveURL("/en");
 		});
+	});
+
+	test.describe("should redirect signed-out visitors to login page", () => {
+		test.use({ storageState: signedOut });
+
+		for (const locale of locales) {
+			test(`with locale ${locale}`, async ({ page }) => {
+				await page.goto(`/${locale}`);
+				await expect(page).toHaveURL(`/${locale}/login`);
+			});
+		}
 	});
 
 	test("should display not-found page for unknown locale", async ({ createI18n, page }) => {

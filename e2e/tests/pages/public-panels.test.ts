@@ -1,6 +1,10 @@
 import { expect, test } from "@playwright/test";
 
+import { signedOut } from "~/e2e/lib/auth-state";
+
 test.describe("public panel overview", () => {
+	test.use({ storageState: signedOut });
+
 	test("visitors can browse tiles and open a published panel without signing in", async ({
 		page,
 	}) => {
