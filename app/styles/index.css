@@ -10,8 +10,8 @@
 	--breakpoint-xs: 30rem;
 	--breakpoint-3xl: 120rem;
 	--breakpoint-4xl: 160rem;
-	--font-body: var(--_font-body, "Inter Variable", ui-sans-serif), system-ui, sans-serif;
-	--font-heading: var(--_font-heading, var(--font-body));
+	--font-sans: var(--_font-body, "Inter Variable", ui-sans-serif), system-ui, sans-serif;
+	--font-heading: var(--_font-heading, var(--font-sans));
 	--font-mono: var(--_font-mono, ui-monospace), monospace;
 	--color-border: hsl(var(--border));
 	--color-input: hsl(var(--input));

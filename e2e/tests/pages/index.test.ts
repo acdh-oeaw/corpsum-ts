@@ -1,4 +1,4 @@
-import { locales } from "@/config/i18n.config";
+import { defaultLocale, locales } from "@/config/i18n.config";
 import { expect, test } from "~/e2e/lib/test";
 
 test.describe("index page", () => {
@@ -24,5 +24,21 @@ test.describe("index page", () => {
 			const { getViolations } = await createAccessibilityScanner();
 			expect(await getViolations()).toEqual([]);
 		}
+	});
+
+	test("should use the app font", async ({ createIndexPage }) => {
+		const { indexPage } = await createIndexPage(defaultLocale);
+		await indexPage.goto();
+
+		await expect(indexPage.title).toHaveCSS("font-family", /^"Inter Variable"/u);
+		await expect
+			.poll(() =>
+				indexPage.page.evaluate(() =>
+					[...document.fonts].some(
+						(font) => font.family.includes("Inter Variable") && font.status === "loaded",
+					),
+				),
+			)
+			.toBe(true);
 	});
 });

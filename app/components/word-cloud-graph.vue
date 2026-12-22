@@ -100,7 +100,7 @@ async function computeCloud() {
 		.padding(20)
 		.rotate(() => 0)
 		.spiral("rectangular")
-		.font("Inter, sans-serif")
+		.font("Inter Variable, sans-serif")
 		.fontSize((d: CloudWord) => d.fontSize)
 		.fontWeight(() => 800)
 		.text((d: CloudWord) => d.label)
@@ -253,7 +253,7 @@ watch(
 						>
 							<text
 								:fill="color"
-								font-family="Inter, sans-serif"
+								font-family="Inter Variable, sans-serif"
 								:font-size="`${word.fontSize}px`"
 								font-weight="800"
 								class="cursor-default select-none"
