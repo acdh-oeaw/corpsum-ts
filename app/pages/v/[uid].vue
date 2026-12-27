@@ -15,6 +15,10 @@ useHead({
 
 const route = useRoute();
 const t = useTranslations();
+const locale = useLocale();
+const dateFormat = computed(
+	() => new Intl.DateTimeFormat(locale.value, { dateStyle: "medium", timeZone: "UTC" }),
+);
 const uid = computed(() => {
 	const value = route.params.uid;
 	return Array.isArray(value) ? value[0] : value;
@@ -48,8 +52,8 @@ const publicSnapshot = computed(() => {
 			</p>
 		</div>
 
-		<div v-else-if="publicSnapshot" class="grid gap-8">
-			<header class="grid gap-3">
+		<div v-else-if="publicSnapshot" class="grid grid-cols-1 gap-8">
+			<header class="grid gap-3 wrap-anywhere">
 				<PageTitle>{{ publicSnapshot.title }}</PageTitle>
 				<p
 					v-if="publicSnapshot.description"
@@ -61,13 +65,13 @@ const publicSnapshot = computed(() => {
 					{{
 						t("PublishedVisualizationPage.publishedBy", {
 							username: publicSnapshot.publisherUsername,
-							date: new Date(publicSnapshot.publishedAt).toLocaleDateString(),
+							date: dateFormat.format(new Date(publicSnapshot.publishedAt)),
 						})
 					}}
 				</p>
 			</header>
 
-			<section class="grid gap-3">
+			<section class="grid grid-cols-1 gap-3">
 				<h2 class="text-lg font-semibold">{{ t("QueriesPage.title") }}</h2>
 				<div class="overflow-x-auto rounded-md border">
 					<table class="w-full text-sm">

@@ -19,6 +19,7 @@ import {
 	VisTooltip,
 	VisXYContainer,
 } from "@unovis/vue";
+import { useElementSize } from "@vueuse/core";
 import { Maximize2, MoreHorizontal } from "lucide-vue-next";
 import { computed, getCurrentInstance, h, ref, render, toRef } from "vue";
 
@@ -223,8 +224,13 @@ const donutAttributes = computed(() =>
 		: {},
 );
 
+const containerRef = ref<HTMLElement | null>(null);
+const { width: containerWidth } = useElementSize(containerRef);
+// SVG titles do not wrap, so narrow charts show the title as regular text.
+const isNarrow = computed(() => containerWidth.value > 0 && containerWidth.value < 640);
+
 const titleAnnotation = computed(() => {
-	return props.title
+	return props.title && !isNarrow.value
 		? [
 				{
 					x: "50%" as LengthUnit,
@@ -232,6 +238,7 @@ const titleAnnotation = computed(() => {
 						text: props.title,
 						fontSize: 18,
 						fontWeight: 600,
+						color: "hsl(var(--foreground))",
 					},
 					textAlign: "center",
 				},
@@ -239,7 +246,6 @@ const titleAnnotation = computed(() => {
 		: [];
 });
 
-const containerRef = ref<HTMLElement | null>(null);
 let lastSvg: SVGSVGElement | null = null;
 
 const snapPoint = ref<{ x: number; y: number; dataIdx: number; seriesIdx: number } | null>(null);
@@ -554,9 +560,16 @@ function updateKey() {
 
 <template>
 	<div :key="key" ref="containerRef" class="relative">
+		<p
+			v-if="title && isNarrow && series.length > 0"
+			class="absolute inset-x-9 top-1 line-clamp-2 text-center text-sm font-semibold wrap-anywhere"
+		>
+			{{ title }}
+		</p>
 		<DropdownMenu v-if="series.length > 0">
 			<DropdownMenuTrigger as-child>
 				<Button
+					:aria-label="t('Chart.options')"
 					class="absolute right-1 top-1 z-10 size-7 text-muted-foreground"
 					size="icon"
 					variant="ghost"

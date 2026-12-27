@@ -191,7 +191,7 @@ const temporalSettings = computed<TemporalFrequencyDistributionSettings>(() =>
 </script>
 
 <template>
-	<div class="grid gap-6">
+	<div class="grid grid-cols-1 gap-6">
 		<template v-for="type in renderItems" :key="type">
 			<DataDisplayCollocations
 				v-if="type === 'data-display-collocations'"

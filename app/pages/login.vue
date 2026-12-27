@@ -62,33 +62,42 @@ onBeforeMount(async () => {
 
 <template>
 	<MainContent
-		class="relative hidden h-screen w-full min-w-0 flex-col items-center justify-center md:grid lg:grid-cols-2 lg:px-0"
+		class="grid min-h-dvh w-full min-w-0 grid-cols-1 grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1"
 	>
-		<div class="relative h-full flex-col p-10 text-white dark:border-r lg:flex">
-			<div class="absolute inset-0 bg-zinc-900" />
-			<div class="relative text-7xl font-bold">CorpSum</div>
+		<div class="bg-zinc-900 p-6 text-white lg:p-10 dark:border-r">
+			<div class="text-4xl font-bold lg:text-7xl">CorpSum</div>
 		</div>
-		<div class="h-full lg:p-4">
+		<div class="flex min-w-0 flex-col p-4">
 			<div class="flex justify-end">
 				<LocaleSwitcher />
 				<ColorSchemeSwitcher />
 			</div>
-			<div :class="cn('mx-auto grid h-full max-w-96 gap-6', $attrs.class ?? '')">
+			<div
+				:class="cn('mx-auto flex w-full max-w-96 flex-1 flex-col gap-6 py-6', $attrs.class ?? '')"
+			>
+				<SmallScreenNotice />
 				<form class="my-auto" method="post" @submit.prevent="submitAuth">
-					<div class="grid gap-2">
+					<div class="grid gap-3">
 						<div class="grid gap-1">
+							<Label for="username">{{ t("username") }}</Label>
 							<Input
 								id="username"
 								v-model="username"
+								autocomplete="username"
 								:disabled="isLoading"
-								:placeholder="t('username')"
+								name="username"
+								spellcheck="false"
 								type="text"
 							/>
+						</div>
+						<div class="grid gap-1">
+							<Label for="password">{{ t("password") }}</Label>
 							<Input
 								id="password"
 								v-model="password"
+								autocomplete="current-password"
 								:disabled="isLoading"
-								:placeholder="t('password')"
+								name="password"
 								type="password"
 							/>
 						</div>
@@ -106,7 +115,7 @@ onBeforeMount(async () => {
 								</NuxtLink>
 							</Button>
 						</div>
-						<div class="text-center">
+						<div class="text-center max-md:hidden">
 							<NuxtLinkLocale
 								:to="{ name: 'v' }"
 								class="w-fit text-sm underline underline-offset-4"

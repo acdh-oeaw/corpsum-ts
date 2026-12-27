@@ -3,6 +3,10 @@ import type { PublishedVisualizationResponse } from "~/server/utils/published-vi
 
 const env = useRuntimeConfig();
 const t = useTranslations();
+const locale = useLocale();
+const dateFormat = computed(
+	() => new Intl.DateTimeFormat(locale.value, { dateStyle: "medium", timeZone: "UTC" }),
+);
 const selected = ref<PublishedVisualizationResponse | null>(null);
 const isHiding = ref(false);
 const hideFailed = ref(false);
@@ -90,7 +94,7 @@ async function hide() {
 						<TableCell>{{
 							item.isPublic ? t("PublishedPanelsPage.public") : t("PublishedPanelsPage.hidden")
 						}}</TableCell>
-						<TableCell>{{ new Date(item.publishedAt).toLocaleDateString() }}</TableCell>
+						<TableCell>{{ dateFormat.format(new Date(item.publishedAt)) }}</TableCell>
 						<TableCell>
 							<a class="break-all underline" :href="publicLink(item.uid)">{{
 								publicLink(item.uid)
