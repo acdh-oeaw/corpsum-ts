@@ -12,6 +12,7 @@ const t = useTranslations();
 const route = useRoute();
 const localePath = useLocalePath();
 const docsPath = computed(() => localePath(docsRoute()));
+const isImprint = computed(() => route.path === localePath({ name: "imprint" }));
 const showDocsSidebar = computed(
 	() => route.path === docsPath.value || route.path.startsWith(docsPath.value + "/"),
 );
@@ -113,6 +114,7 @@ router.afterEach((to, from) => {
 			>
 				<div class="block w-full min-w-0 px-4 sm:px-6 lg:px-8">
 					<SidebarTrigger class="mt-3 md:hidden" />
+					<SmallScreenNotice v-if="!isImprint" class="my-3" />
 					<ErrorBoundary>
 						<slot />
 					</ErrorBoundary>
