@@ -238,7 +238,11 @@ const wordClouds = computed(() =>
 						:title="t('cattr')"
 						@update:model-value="setCattr"
 					>
-						<SelectTrigger id="collocations-cattr" class="h-8 w-24 min-w-0">
+						<SelectTrigger
+							:aria-label="t('cattr')"
+							id="collocations-cattr"
+							class="h-8 w-24 min-w-0"
+						>
 							<SelectValue :placeholder="t('cattr')" />
 						</SelectTrigger>
 						<SelectContent>

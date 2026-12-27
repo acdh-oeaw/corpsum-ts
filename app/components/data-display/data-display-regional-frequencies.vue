@@ -18,6 +18,7 @@ import {
 	normalizeRegionalVisualizationSettings,
 } from "@/lib/visualization-types";
 import { getQueryWithFacetting } from "@/utils/corpus-query";
+import { getFrequencyAxisKey } from "@/utils/frequency-axis";
 import { mapAustria } from "@/utils/map-austria";
 import { getQuerySeriesName } from "@/utils/query-display-name";
 import type { components } from "~/lib/noske-types";
@@ -423,7 +424,7 @@ const regionalBarSeries = computed(() =>
 				class="h-96"
 				:series="regionalBarSeries"
 				:title="regionalBarSeries.map(({ name }) => name).join(', ')"
-				:y-axis="t('freq')"
+				:y-axis="t(getFrequencyAxisKey(mode, barChartMode))"
 			/>
 		</CardContent>
 	</Card>
