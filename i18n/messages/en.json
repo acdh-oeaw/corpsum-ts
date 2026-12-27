@@ -391,7 +391,17 @@
 	"Map": {
 		"label": "Map"
 	},
+	"FrequencyAxis": {
+		"hits": "Hits",
+		"perMillion": "Hits per million tokens",
+		"share": "Share of hits"
+	},
+	"SmallScreenNotice": {
+		"title": "CorpSum needs a larger screen",
+		"description": "The pages behind the login are not designed for phones. Please use a computer or a wider window. Published panels work on any screen."
+	},
 	"Chart": {
+		"options": "Chart options",
 		"sortOrder": "Sort order",
 		"sortAscending": "Sort ascending",
 		"sortDescending": "Sort descending",

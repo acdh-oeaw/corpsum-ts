@@ -391,7 +391,17 @@
 	"Map": {
 		"label": "Karte"
 	},
+	"FrequencyAxis": {
+		"hits": "Treffer",
+		"perMillion": "Treffer pro Million Token",
+		"share": "Anteil der Treffer"
+	},
+	"SmallScreenNotice": {
+		"title": "CorpSum braucht einen größeren Bildschirm",
+		"description": "Die Seiten hinter dem Login sind nicht für Smartphones ausgelegt. Bitte verwenden Sie einen Computer oder ein breiteres Fenster. Veröffentlichte Panels funktionieren auf jedem Bildschirm."
+	},
 	"Chart": {
+		"options": "Diagrammoptionen",
 		"sortOrder": "Sortierreihenfolge",
 		"sortAscending": "Aufsteigend sortieren",
 		"sortDescending": "Absteigend sortieren",
