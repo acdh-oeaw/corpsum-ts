@@ -99,12 +99,27 @@ async function deleteInstance() {
 					</Tooltip>
 					<Tooltip>
 						<TooltipTrigger as-child>
-							<Button v-if="isOwner" as-child class="flex-1" size="sm" variant="ghost">
+							<Button
+								:aria-label="t('Actions.edit')"
+								v-if="isOwner"
+								as-child
+								class="flex-1"
+								size="sm"
+								variant="ghost"
+							>
 								<NuxtLinkLocale :href="{ path: `/noskeinstance/edit/${noskeInstance._id}` }">
 									<LucideIcon class="size-4" name="Pencil" :stroke-width="2" />
 								</NuxtLinkLocale>
 							</Button>
-							<Button v-else class="flex-1" disabled size="sm" type="button" variant="ghost">
+							<Button
+								:aria-label="t('Actions.edit')"
+								v-else
+								class="flex-1"
+								disabled
+								size="sm"
+								type="button"
+								variant="ghost"
+							>
 								<LucideIcon class="size-4" name="Pencil" :stroke-width="2" />
 							</Button>
 						</TooltipTrigger>
@@ -115,6 +130,7 @@ async function deleteInstance() {
 							<TooltipTrigger as-child>
 								<AlertDialogTrigger as-child>
 									<Button
+										:aria-label="t('Actions.delete')"
 										class="flex-1 text-destructive hover:text-destructive"
 										:disabled="!isOwner || isDeleting"
 										size="sm"
@@ -135,7 +151,11 @@ async function deleteInstance() {
 							</AlertDialogHeader>
 							<AlertDialogFooter>
 								<AlertDialogCancel>{{ t("Actions.cancel") }}</AlertDialogCancel>
-								<AlertDialogAction :disabled="isDeleting" @click="deleteInstance">
+								<AlertDialogAction
+									variant="destructive"
+									:disabled="isDeleting"
+									@click="deleteInstance"
+								>
 									{{ t("Actions.delete") }}
 								</AlertDialogAction>
 							</AlertDialogFooter>
@@ -143,7 +163,13 @@ async function deleteInstance() {
 					</AlertDialog>
 					<Tooltip>
 						<TooltipTrigger as-child>
-							<Button as-child class="flex-1" size="sm" variant="ghost">
+							<Button
+								:aria-label="t('Actions.view')"
+								as-child
+								class="flex-1"
+								size="sm"
+								variant="ghost"
+							>
 								<NuxtLinkLocale :href="{ path: `/noskeinstance/${noskeInstance._id}` }">
 									<LucideIcon class="size-4" name="Eye" :stroke-width="2" />
 								</NuxtLinkLocale>

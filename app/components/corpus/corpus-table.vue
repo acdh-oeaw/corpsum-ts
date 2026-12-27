@@ -142,7 +142,7 @@ function compiledDate(value?: string) {
 }
 
 function formatCount(value?: number) {
-	return typeof value === "number" ? value.toLocaleString() : "—";
+	return typeof value === "number" ? value.toLocaleString(locale.value) : "—";
 }
 
 function getCorpusQueryValue(corpus: CorpusTableItem) {

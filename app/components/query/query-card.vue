@@ -82,12 +82,27 @@ async function deleteQuery() {
 				<div class="flex w-full flex-nowrap items-center gap-1 rounded-md border bg-muted/40 p-1">
 					<Tooltip>
 						<TooltipTrigger as-child>
-							<Button v-if="isOwner" as-child class="flex-1" size="sm" variant="ghost">
+							<Button
+								:aria-label="t('Actions.edit')"
+								v-if="isOwner"
+								as-child
+								class="flex-1"
+								size="sm"
+								variant="ghost"
+							>
 								<NuxtLinkLocale :href="{ path: `/query/edit/${query._id}` }">
 									<LucideIcon class="size-4" name="Pencil" :stroke-width="2" />
 								</NuxtLinkLocale>
 							</Button>
-							<Button v-else class="flex-1" disabled size="sm" type="button" variant="ghost">
+							<Button
+								:aria-label="t('Actions.edit')"
+								v-else
+								class="flex-1"
+								disabled
+								size="sm"
+								type="button"
+								variant="ghost"
+							>
 								<LucideIcon class="size-4" name="Pencil" :stroke-width="2" />
 							</Button>
 						</TooltipTrigger>
@@ -95,7 +110,13 @@ async function deleteQuery() {
 					</Tooltip>
 					<Tooltip>
 						<TooltipTrigger as-child>
-							<Button as-child class="flex-1" size="sm" variant="ghost">
+							<Button
+								:aria-label="t('Actions.copy')"
+								as-child
+								class="flex-1"
+								size="sm"
+								variant="ghost"
+							>
 								<NuxtLinkLocale :href="{ path: '/query/edit/new', query: copyQueryParams }">
 									<LucideIcon class="size-4" name="Copy" :stroke-width="2" />
 								</NuxtLinkLocale>
@@ -108,6 +129,7 @@ async function deleteQuery() {
 							<TooltipTrigger as-child>
 								<AlertDialogTrigger as-child>
 									<Button
+										:aria-label="t('Actions.delete')"
 										class="flex-1 text-destructive hover:text-destructive"
 										:disabled="!isOwner || isDeleting"
 										size="sm"
@@ -128,7 +150,11 @@ async function deleteQuery() {
 							</AlertDialogHeader>
 							<AlertDialogFooter>
 								<AlertDialogCancel>{{ t("Actions.cancel") }}</AlertDialogCancel>
-								<AlertDialogAction :disabled="isDeleting" @click="deleteQuery">
+								<AlertDialogAction
+									variant="destructive"
+									:disabled="isDeleting"
+									@click="deleteQuery"
+								>
 									{{ t("Actions.delete") }}
 								</AlertDialogAction>
 							</AlertDialogFooter>
@@ -136,7 +162,13 @@ async function deleteQuery() {
 					</AlertDialog>
 					<Tooltip>
 						<TooltipTrigger as-child>
-							<Button as-child class="flex-1" size="sm" variant="ghost">
+							<Button
+								:aria-label="t('Actions.view')"
+								as-child
+								class="flex-1"
+								size="sm"
+								variant="ghost"
+							>
 								<NuxtLinkLocale :href="{ path: `/query/${query._id}` }">
 									<LucideIcon class="size-4" name="Eye" :stroke-width="2" />
 								</NuxtLinkLocale>
