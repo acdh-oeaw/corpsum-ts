@@ -10,6 +10,7 @@ import {
 	normalizeWordFormFrequencyVisualizationSettings,
 } from "@/lib/visualization-types";
 import { getQueryWithFacetting } from "@/utils/corpus-query";
+import { getFrequencyAxisKey } from "@/utils/frequency-axis";
 import { getQueryDisplayName, getQuerySeriesName } from "@/utils/query-display-name";
 import type { components } from "~/lib/noske-types";
 
@@ -298,7 +299,7 @@ const seriesByQuery = computed(() =>
 					orientation="horizontal"
 					:series="seriesByQuery.slice(index, index + 1)"
 					:title="getQueryDisplayName(query, query.userInput)"
-					:y-axis="t('wordFormFrequencies')"
+					:y-axis="t(getFrequencyAxisKey(mode))"
 				/>
 				<Separator v-if="index < queries.length - 1" />
 			</div>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const t = useTranslations();
+const locale = useLocale();
 const featuredCount = 5;
 const {
 	data: corpusItems,
@@ -7,7 +8,8 @@ const {
 	pending: corpusItemsPending,
 	refresh: retryCorpusItems,
 } = await useFetch("/api/corpus-catalogue", { default: () => [] });
-const formatCount = (value?: number) => (typeof value === "number" ? value.toLocaleString() : "—");
+const formatCount = (value?: number) =>
+	typeof value === "number" ? value.toLocaleString(locale.value) : "—";
 const featuredCorpora = computed(() => corpusItems.value.slice(0, featuredCount));
 const remainingCorpora = computed(() => corpusItems.value.slice(featuredCount));
 </script>

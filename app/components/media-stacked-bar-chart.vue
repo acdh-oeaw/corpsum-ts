@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { getFrequencyAxisKey } from "@/utils/frequency-axis";
 import { getQuerySeriesName } from "@/utils/query-display-name";
 
 type Mode = "absolute" | "relative";
@@ -51,6 +52,6 @@ watch(
 		orientation="horizontal"
 		:series="series"
 		:title="series.map(({ name }) => name).join(', ')"
-		:y-axis="t('sources')"
+		:y-axis="t(getFrequencyAxisKey(mode, chartMode))"
 	></Chart>
 </template>

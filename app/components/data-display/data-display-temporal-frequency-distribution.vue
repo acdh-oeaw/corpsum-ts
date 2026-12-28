@@ -25,6 +25,7 @@ import {
 	temporalIntervalOptions,
 } from "@/lib/visualization-types";
 import { getQueryWithFacetting } from "@/utils/corpus-query";
+import { getFrequencyAxisKey } from "@/utils/frequency-axis";
 import { getQuerySeriesName } from "@/utils/query-display-name";
 import type { components } from "~/lib/noske-types";
 
@@ -868,7 +869,7 @@ function toggleSourceTable() {
 					:domain-value-formatter="formatTemporalDomainValue"
 					:series="series"
 					:title="series.map(({ name }) => name).join(', ')"
-					:y-axis="t('sources')"
+					:y-axis="t(getFrequencyAxisKey(mode))"
 				></Chart>
 
 				<CardHeader class="px-0">
@@ -965,7 +966,7 @@ function toggleSourceTable() {
 					class="h-96"
 					:series="intervalseries"
 					:title="intervalseries.map(({ name }) => name).join(', ')"
-					:y-axis="t('sources')"
+					:y-axis="t(getFrequencyAxisKey(mode))"
 				></Chart>
 			</template>
 		</CardContent>

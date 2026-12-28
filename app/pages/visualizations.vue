@@ -98,7 +98,13 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 									>
 										<Tooltip>
 											<TooltipTrigger as-child>
-												<Button as-child class="flex-1" size="sm" variant="ghost">
+												<Button
+													:aria-label="t('Actions.view')"
+													as-child
+													class="flex-1"
+													size="sm"
+													variant="ghost"
+												>
 													<NuxtLinkLocale :href="{ path: `/visualization/${visualization._id}` }">
 														<LucideIcon class="size-4" name="Eye" :stroke-width="2" />
 													</NuxtLinkLocale>
@@ -108,7 +114,13 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 										</Tooltip>
 										<Tooltip>
 											<TooltipTrigger as-child>
-												<Button as-child class="flex-1" size="sm" variant="ghost">
+												<Button
+													:aria-label="t('Actions.edit')"
+													as-child
+													class="flex-1"
+													size="sm"
+													variant="ghost"
+												>
 													<NuxtLinkLocale
 														:href="{ path: `/visualization/edit/${visualization._id}` }"
 													>
@@ -123,6 +135,7 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 												<TooltipTrigger as-child>
 													<AlertDialogTrigger as-child>
 														<Button
+															:aria-label="t('Actions.delete')"
 															class="flex-1 text-destructive hover:text-destructive"
 															:disabled="deletingId === visualization._id"
 															size="sm"
@@ -150,6 +163,7 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 												<AlertDialogFooter>
 													<AlertDialogCancel>{{ t("Actions.cancel") }}</AlertDialogCancel>
 													<AlertDialogAction
+														variant="destructive"
 														:disabled="deletingId === visualization._id"
 														@click="deleteVisualization(visualization)"
 													>
@@ -195,7 +209,13 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 									>
 										<Tooltip>
 											<TooltipTrigger as-child>
-												<Button as-child class="flex-1" size="sm" variant="ghost">
+												<Button
+													:aria-label="t('Actions.view')"
+													as-child
+													class="flex-1"
+													size="sm"
+													variant="ghost"
+												>
 													<NuxtLinkLocale :href="{ path: `/visualization/${visualization._id}` }">
 														<LucideIcon class="size-4" name="Eye" :stroke-width="2" />
 													</NuxtLinkLocale>
@@ -205,7 +225,13 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 										</Tooltip>
 										<Tooltip>
 											<TooltipTrigger as-child>
-												<Button as-child class="flex-1" size="sm" variant="ghost">
+												<Button
+													:aria-label="t('Actions.edit')"
+													as-child
+													class="flex-1"
+													size="sm"
+													variant="ghost"
+												>
 													<NuxtLinkLocale
 														:href="{ path: `/visualization/edit/${visualization._id}` }"
 													>
@@ -220,6 +246,7 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 												<TooltipTrigger as-child>
 													<AlertDialogTrigger as-child>
 														<Button
+															:aria-label="t('Actions.delete')"
 															class="flex-1 text-destructive hover:text-destructive"
 															:disabled="deletingId === visualization._id"
 															size="sm"
@@ -247,6 +274,7 @@ async function deleteVisualization(visualization: VisualizationListItem) {
 												<AlertDialogFooter>
 													<AlertDialogCancel>{{ t("Actions.cancel") }}</AlertDialogCancel>
 													<AlertDialogAction
+														variant="destructive"
 														:disabled="deletingId === visualization._id"
 														@click="deleteVisualization(visualization)"
 													>

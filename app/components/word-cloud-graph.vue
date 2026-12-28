@@ -192,6 +192,7 @@ watch(
 			<DropdownMenu v-if="layoutedWords.length > 0" class="ml-auto">
 				<DropdownMenuTrigger as-child>
 					<Button
+						:aria-label="t('Chart.options')"
 						class="absolute right-1 top-1 z-10 size-7 text-muted-foreground"
 						size="icon"
 						variant="ghost"

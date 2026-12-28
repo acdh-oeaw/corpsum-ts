@@ -33,8 +33,8 @@ test.describe("login page", () => {
 
 			await page.goto(`/${locale}/login`);
 
-			await expect(page.getByPlaceholder(i18n.t("username"))).toBeVisible();
-			await expect(page.getByPlaceholder(i18n.t("password"))).toBeVisible();
+			await expect(page.getByLabel(i18n.t("username"))).toBeVisible();
+			await expect(page.getByLabel(i18n.t("password"))).toBeVisible();
 			await expect(page.getByRole("button", { name: i18n.t("login") }).first()).toBeVisible();
 			await expect(
 				page.getByRole("link", { name: i18n.t("LoginPage.actions.createAccount") }),
@@ -47,6 +47,26 @@ test.describe("login page", () => {
 			);
 
 			await expect(page.getByLabel(i18n.t("SignupPage.labels.email"))).toBeHidden();
+		}
+	});
+
+	test("should stay usable on phones and explain the screen size limit", async ({
+		createI18n,
+		page,
+	}) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		for (const locale of locales) {
+			const i18n = await createI18n(locale);
+
+			for (const pathname of ["login", "signup"]) {
+				await page.goto(`/${locale}/${pathname}`);
+
+				await expect(page.getByText(i18n.t("SmallScreenNotice.title"))).toBeVisible();
+				await expect(page.getByLabel(i18n.t("username"))).toBeVisible();
+				await expect(
+					page.getByRole("link", { name: i18n.t("PublicPanelsPage.browse") }),
+				).toHaveAttribute("href", `/${locale}/v`);
+			}
 		}
 	});
 

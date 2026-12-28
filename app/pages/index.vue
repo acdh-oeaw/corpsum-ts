@@ -2,6 +2,7 @@
 import type { QueryListItem } from "~/server/api/queries.get.ts";
 
 const t = useTranslations();
+const locale = useLocale();
 const auth = useAuth();
 const { pins } = usePinnedCorpora();
 const { data: instancesData } = useGetNoskeinstances(null, {
@@ -65,7 +66,7 @@ const pinnedCorpora = computed(() =>
 function formatCount(value?: string | number) {
 	if (value == null || String(value).trim() === "") return "—";
 	const count = Number(value);
-	return Number.isFinite(count) ? count.toLocaleString() : "—";
+	return Number.isFinite(count) ? count.toLocaleString(locale.value) : "—";
 }
 usePageMetadata({ title: t("IndexPage.meta.title") });
 </script>

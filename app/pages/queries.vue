@@ -126,6 +126,7 @@ async function deleteQuery(query: QueryListItem) {
 										<Tooltip>
 											<TooltipTrigger as-child>
 												<Button
+													:aria-label="t('Actions.edit')"
 													as-child
 													class="flex-1"
 													:disabled="!isOwner(query)"
@@ -141,7 +142,13 @@ async function deleteQuery(query: QueryListItem) {
 										</Tooltip>
 										<Tooltip>
 											<TooltipTrigger as-child>
-												<Button as-child class="flex-1" size="sm" variant="ghost">
+												<Button
+													:aria-label="t('Actions.copy')"
+													as-child
+													class="flex-1"
+													size="sm"
+													variant="ghost"
+												>
 													<NuxtLinkLocale
 														:href="{ path: '/query/edit/new', query: copyQueryParams(query) }"
 													>
@@ -156,6 +163,7 @@ async function deleteQuery(query: QueryListItem) {
 												<TooltipTrigger as-child>
 													<AlertDialogTrigger as-child>
 														<Button
+															:aria-label="t('Actions.delete')"
 															class="flex-1 text-destructive hover:text-destructive"
 															:disabled="!isOwner(query) || deletingId === query._id"
 															size="sm"
@@ -181,6 +189,7 @@ async function deleteQuery(query: QueryListItem) {
 												<AlertDialogFooter>
 													<AlertDialogCancel>{{ t("Actions.cancel") }}</AlertDialogCancel>
 													<AlertDialogAction
+														variant="destructive"
 														:disabled="deletingId === query._id"
 														@click="deleteQuery(query)"
 													>
@@ -191,7 +200,13 @@ async function deleteQuery(query: QueryListItem) {
 										</AlertDialog>
 										<Tooltip>
 											<TooltipTrigger as-child>
-												<Button as-child class="flex-1" size="sm" variant="ghost">
+												<Button
+													:aria-label="t('Actions.view')"
+													as-child
+													class="flex-1"
+													size="sm"
+													variant="ghost"
+												>
 													<NuxtLinkLocale :href="{ path: `/query/${query._id}` }">
 														<LucideIcon class="size-4" name="Eye" :stroke-width="2" />
 													</NuxtLinkLocale>

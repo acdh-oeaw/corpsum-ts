@@ -246,7 +246,8 @@ function cancel() {
 											<Tooltip>
 												<TooltipTrigger as-child>
 													<Button
-														class="shrink-0 text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+														:aria-label="t('VisualizationForm.actions.removeQuery')"
+														class="shrink-0 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground"
 														size="sm"
 														type="button"
 														variant="ghost"

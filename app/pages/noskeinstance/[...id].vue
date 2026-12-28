@@ -106,7 +106,11 @@ async function deleteInstance() {
 						</AlertDialogHeader>
 						<AlertDialogFooter>
 							<AlertDialogCancel>{{ t("Actions.cancel") }}</AlertDialogCancel>
-							<AlertDialogAction :disabled="isDeleting" @click="deleteInstance">
+							<AlertDialogAction
+								variant="destructive"
+								:disabled="isDeleting"
+								@click="deleteInstance"
+							>
 								{{ t("Actions.delete") }}
 							</AlertDialogAction>
 						</AlertDialogFooter>

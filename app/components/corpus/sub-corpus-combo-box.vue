@@ -17,6 +17,7 @@ import type { components } from "~/lib/noske-types";
 type SubcorpusListItem = NonNullable<components["schemas"]["01_corp_info"]["subcorpora"]>[number];
 
 const t = useTranslations();
+const locale = useLocale();
 
 interface Props {
 	data: Array<SubcorpusListItem>;
@@ -60,7 +61,8 @@ const filteredItems = computed(() => {
 
 const displayValue = () => "";
 
-const formatCount = (value?: number) => (typeof value === "number" ? value.toLocaleString() : "—");
+const formatCount = (value?: number) =>
+	typeof value === "number" ? value.toLocaleString(locale.value) : "—";
 
 const itemMeta = (item: SubcorpusListItem) => {
 	const words = formatCount(item.words);

@@ -24,6 +24,12 @@
 	--color-secondary-foreground: hsl(var(--secondary-foreground));
 	--color-destructive: hsl(var(--destructive));
 	--color-destructive-foreground: hsl(var(--destructive-foreground));
+
+	/* Fills stay dark enough for white text, so text and outlines need their own values in dark mode. */
+	--text-color-primary: hsl(var(--primary-text));
+	--text-color-destructive: hsl(var(--destructive-text));
+	--border-color-destructive: hsl(var(--destructive-text));
+	--ring-color-destructive: hsl(var(--destructive-text));
 	--color-muted: hsl(var(--muted));
 	--color-muted-foreground: hsl(var(--muted-foreground));
 	--color-accent: hsl(var(--accent));
@@ -105,13 +111,13 @@
 	}
 
 	to {
-		height: var(--radix-collapsible-content-height);
+		height: var(--reka-collapsible-content-height);
 	}
 }
 
 @keyframes collapsible-up {
 	from {
-		height: var(--radix-collapsible-content-height);
+		height: var(--reka-collapsible-content-height);
 	}
 
 	to {

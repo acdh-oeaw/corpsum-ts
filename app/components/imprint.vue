@@ -19,7 +19,7 @@ const imprint = await useFetch(String(createImprintUrl(locale.value, redmineId))
 <template>
 	<div
 		v-if="imprint.data.value"
-		class="prose max-w-4xl dark:prose-invert"
+		class="prose max-w-4xl wrap-anywhere dark:prose-invert"
 		v-html="imprint.data.value"
 	/>
 </template>
